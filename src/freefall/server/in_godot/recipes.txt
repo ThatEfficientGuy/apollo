@@ -1,0 +1,521 @@
+# when I press E the player gets big for 3 seconds
+node Node Grow; under Player
+script Grow
+extends Node
+
+@export var seconds := 3.0
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_pressed() and not event.is_echo() and event.physical_keycode == KEY_E:
+		get_parent().scale = Vector2(2, 2)
+		await get_tree().create_timer(seconds).timeout
+		get_parent().scale = Vector2.ONE
+end
+
+# the enemy gets faster every 5 seconds, more difficult over time
+node Timer Faster; under Enemy; wait_time 5; autostart true
+script Faster
+extends Timer
+
+@export var times := 1.2
+
+func _ready() -> void:
+	timeout.connect(func() -> void: get_parent().speed *= times)
+end
+
+# when I have 10 points I win, show a text when all coins are collected
+node CanvasLayer Win; visible false
+node Label Words; under Win; text "You win!"; layout full; horizontal_alignment 1; vertical_alignment 1; font_size 96; outline 16
+script Win
+extends CanvasLayer
+
+@export var points := 10
+
+func _process(_delta: float) -> void:
+	var score := get_tree().get_first_node_in_group("score")
+	if score != null and score.points >= points:
+		show()
+end
+
+# every 2 seconds a crate falls from the sky, rain of boxes
+node Node2D Crates
+script Crates
+extends Node2D
+
+@export var each := 2.0
+
+func _ready() -> void:
+	while true:
+		await get_tree().create_timer(each).timeout
+		_drop()
+
+func _drop() -> void:
+	var crate := RigidBody2D.new()
+	crate.position = Vector2(randf_range(50, 1100), -50)
+	var look := ColorRect.new()
+	look.size = Vector2(50, 50)
+	look.position = Vector2(-25, -25)
+	look.color = Color.SADDLE_BROWN
+	crate.add_child(look)
+	var hit := CollisionShape2D.new()
+	hit.shape = RectangleShape2D.new()
+	hit.shape.size = Vector2(50, 50)
+	crate.add_child(hit)
+	add_child(crate)
+end
+
+# when I press Q a bomb falls from the sky, a key makes a new thing appear that hurts
+node Node2D Bombs
+script Bombs
+extends Node2D
+
+@export var speed := 300.0
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_pressed() and not event.is_echo() and event.physical_keycode == KEY_Q:
+		_drop()
+
+func _drop() -> void:
+	var bomb := Area2D.new()
+	bomb.position = Vector2(randf_range(50, 1100), -40)
+	var look := Polygon2D.new()
+	for i in 20:
+		look.polygon += PackedVector2Array([Vector2.from_angle(i * TAU / 20) * 18])
+	look.color = Color.BLACK
+	bomb.add_child(look)
+	var hit := CollisionShape2D.new()
+	hit.shape = CircleShape2D.new()
+	hit.shape.radius = 18
+	bomb.add_child(hit)
+	bomb.body_entered.connect(_touched.bind(bomb))
+	add_child(bomb)
+
+func _touched(body: Node, bomb: Area2D) -> void:
+	if body.is_in_group("player"):
+		get_tree().call_group("health", "lose", 1)
+		bomb.queue_free()
+
+func _process(delta: float) -> void:
+	for bomb in get_children():
+		bomb.position.y += speed * delta
+		if bomb.position.y > 800:
+			bomb.queue_free()
+end
+
+# when I click somewhere the player teleports there, click to move, mouse click
+node Node Teleport; under Player
+script Teleport
+extends Node
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		get_parent().global_position = get_parent().get_global_mouse_position()
+end
+
+# the player walks to where I click
+node Node WalkTo; under Player
+script WalkTo
+extends Node
+
+var _to := Vector2.INF
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		_to = get_parent().get_global_mouse_position()
+
+func _physics_process(delta: float) -> void:
+	var player := get_parent() as CharacterBody2D
+	if _to != Vector2.INF and player.global_position.distance_to(_to) > 5:
+		player.move_and_collide(player.global_position.direction_to(_to) * player.speed * delta)
+end
+
+# when the player touches the enemy, spikes, water, something happens: a zone that slows the player down
+node Area2D Mud; at 600 400
+node Polygon2D Look; under Mud; polygon rect 200 120; color #6B4A2B
+node CollisionShape2D Shape; under Mud; shape rect 200 120
+script Mud
+extends Area2D
+
+@export var times := 0.4
+
+func _ready() -> void:
+	body_entered.connect(func(body: Node) -> void:
+		if body.is_in_group("player"):
+			body.speed *= times)
+	body_exited.connect(func(body: Node) -> void:
+		if body.is_in_group("player"):
+			body.speed /= times)
+end
+
+# a trampoline, a jump pad that throws the player up
+node Area2D Trampoline; at 600 560
+node Polygon2D Look; under Trampoline; polygon rect 100 20; color #FF5CA8
+node CollisionShape2D Shape; under Trampoline; shape rect 100 20
+script Trampoline
+extends Area2D
+
+@export var power := 1000.0
+
+func _ready() -> void:
+	body_entered.connect(func(body: Node) -> void:
+		if body is CharacterBody2D:
+			body.velocity.y = -power)
+end
+
+# a portal, two teleporters: who goes in one comes out of the other
+node Area2D Portal; at 200 400
+node Polygon2D Look; under Portal; polygon circle 34; color #7950F2
+node CollisionShape2D Shape; under Portal; shape circle 34
+node Marker2D Exit; at 900 200
+script Portal
+extends Area2D
+
+func _ready() -> void:
+	body_entered.connect(func(body: Node) -> void:
+		if body.is_in_group("player"):
+			body.set_deferred("global_position", get_node("../Exit").global_position))
+end
+
+# the enemy needs 3 hits, enemy with health, life bar above the enemy
+node Node2D Tough; under Enemy
+script Tough
+extends Node2D
+
+@export var hits := 3
+var _left := 0
+
+func _ready() -> void:
+	_left = hits
+	get_parent().remove_from_group("enemy")  # one bullet is not enough now
+	var zone := Area2D.new()
+	var shape := CollisionShape2D.new()
+	shape.shape = CircleShape2D.new()
+	shape.shape.radius = 34
+	zone.add_child(shape)
+	add_child(zone)
+	zone.area_entered.connect(_hit)
+
+func _hit(what: Area2D) -> void:
+	if not what.is_in_group("shot"):  # the bullets of the player
+		return
+	what.queue_free()
+	_left -= 1
+	queue_redraw()
+	if _left <= 0:
+		get_tree().call_group("score", "add", 1)
+		get_parent().queue_free()
+
+func _draw() -> void:
+	draw_rect(Rect2(-30, -48, 60, 7), Color.BLACK)
+	draw_rect(Rect2(-29, -47, 58.0 * _left / hits, 5), Color.LIME_GREEN)
+end
+
+# the player cannot be hurt for 2 seconds after a hit, blinks, invincible, shield when I press S
+node Node2D Shield; under Player
+script Shield
+extends Node2D
+
+@export var seconds := 3.0
+var _on := false
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_pressed() and event.physical_keycode == KEY_S and not _on:
+		_on = true
+		get_parent().remove_from_group("player")
+		queue_redraw()
+		await get_tree().create_timer(seconds).timeout
+		get_parent().add_to_group("player")
+		_on = false
+		queue_redraw()
+
+func _draw() -> void:
+	if _on:
+		draw_arc(Vector2.ZERO, 46, 0, TAU, 40, Color.CYAN, 4)
+end
+
+# slow motion while I hold Q, time goes slower
+node Node SlowMotion
+script SlowMotion
+extends Node
+
+@export var slow := 0.3
+
+func _process(_delta: float) -> void:
+	Engine.time_scale = slow if Input.is_physical_key_pressed(KEY_Q) else 1.0
+end
+
+# the screen shakes when the player is hit, camera shake
+node Camera2D ShakyCamera; at 576 324
+script ShakyCamera
+extends Camera2D
+
+@export var strength := 14.0
+var _shake := 0.0
+var _lives := -1
+
+func _process(delta: float) -> void:
+	var health := get_tree().get_first_node_in_group("health")
+	if health != null:
+		if _lives > health.lives:
+			_shake = 0.4
+		_lives = health.lives
+	_shake = maxf(_shake - delta, 0.0)
+	offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * strength * (_shake / 0.4)
+end
+
+# zoom the camera with the mouse wheel, zoom in and out
+node Node Zoom; under Camera
+script Zoom
+extends Node
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		var camera := get_parent() as Camera2D
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			camera.zoom = (camera.zoom * 1.1).clampf(0.3, 4.0)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			camera.zoom = (camera.zoom / 1.1).clampf(0.3, 4.0)
+end
+
+# show a message at the start for 4 seconds, a tutorial text, an introduction
+node CanvasLayer Hint
+node Label Words; under Hint; text "Move with the arrows"; layout center top; font_size 36; outline 8; offset_top 120
+script Hint
+extends CanvasLayer
+
+@export var seconds := 4.0
+
+func _ready() -> void:
+	await get_tree().create_timer(seconds).timeout
+	var fade := create_tween()
+	fade.tween_property($Words, "modulate:a", 0.0, 0.6)
+	fade.tween_callback(queue_free)
+end
+
+# game over screen when I have no lives left, with a restart key
+node CanvasLayer GameOver; visible false; layer 30
+node ColorRect Dark; under GameOver; layout full; color #000000B0
+node Label Words; under GameOver; text "Game over. Press R."; layout full; horizontal_alignment 1; vertical_alignment 1; font_size 64
+script GameOver
+extends CanvasLayer
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	var health := get_tree().get_first_node_in_group("health")
+	if health != null:
+		health.at_the_end = false  # the scene does not start again by itself now
+		health.empty.connect(_end)
+
+func _end() -> void:
+	show()
+	get_tree().paused = true
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if visible and event.is_pressed() and event.physical_keycode == KEY_R:
+		get_tree().paused = false
+		get_tree().reload_current_scene()
+end
+
+# keep the best score, high score, save and load
+node CanvasLayer Best
+node Label Words; under Best; text "Best: 0"; position 24 64; font_size 24; outline 6
+script Best
+extends CanvasLayer
+
+var _best := 0
+
+func _ready() -> void:
+	if FileAccess.file_exists("user://best.txt"):
+		_best = int(FileAccess.get_file_as_string("user://best.txt"))
+	$Words.text = "Best: %d" % _best
+
+func _process(_delta: float) -> void:
+	var score := get_tree().get_first_node_in_group("score")
+	if score != null and score.points > _best:
+		_best = score.points
+		$Words.text = "Best: %d" % _best
+		FileAccess.open("user://best.txt", FileAccess.WRITE).store_string(str(_best))
+end
+
+# when the player has a key, or enough points, the door opens; a wall disappears
+node Node Opens; under Wall
+script Opens
+extends Node
+
+@export var points := 5
+
+func _process(_delta: float) -> void:
+	var score := get_tree().get_first_node_in_group("score")
+	if score != null and score.points >= points:
+		get_parent().queue_free()
+end
+
+# go to the next level, another scene, when I press N
+node Node NextLevel
+script NextLevel
+extends Node
+
+@export_file("*.tscn") var scene := "res://level_2.tscn"
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_pressed() and event.physical_keycode == KEY_N and ResourceLoader.exists(scene):
+		get_tree().change_scene_to_file(scene)
+end
+
+# press R to restart
+node Node Restart
+script Restart
+extends Node
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_pressed() and event.physical_keycode == KEY_R:
+		get_tree().reload_current_scene()
+end
+
+# a second player with WASD, two players, I J K L keys
+node CharacterBody2D Player2; at 300 324; group player
+node Sprite2D Picture; under Player2; pic enemy.svg
+node CollisionShape2D Shape; under Player2; shape circle 27
+script Player2
+extends CharacterBody2D
+
+@export var speed := 300.0
+
+func _physics_process(_delta: float) -> void:
+	var way := Vector2.ZERO
+	way.x = float(Input.is_physical_key_pressed(KEY_L)) - float(Input.is_physical_key_pressed(KEY_J))
+	way.y = float(Input.is_physical_key_pressed(KEY_K)) - float(Input.is_physical_key_pressed(KEY_I))
+	velocity = way.limit_length() * speed
+	move_and_slide()
+end
+
+# coins appear at random places all the time, every second a new coin
+node Node2D MoreCoins
+script MoreCoins
+extends Node2D
+
+@export var each := 1.0
+@export var most := 12
+var _model: Node2D
+
+func _ready() -> void:
+	await get_tree().process_frame
+	_model = get_tree().get_first_node_in_group("coin").duplicate()
+	while true:
+		await get_tree().create_timer(each).timeout
+		if get_tree().get_nodes_in_group("coin").size() < most:
+			var coin := _model.duplicate() as Node2D
+			coin.position = Vector2(randf_range(60, 1090), randf_range(60, 590))
+			get_parent().add_child(coin)
+end
+
+# a boss, a big enemy with a pattern: moves left and right and shoots down
+node Node Pattern; under Enemy
+script Pattern
+extends Node
+
+@export var far := 350.0
+@export var seconds := 4.0
+var _time := 0.0
+var _middle := 0.0
+
+func _ready() -> void:
+	_middle = get_parent().position.x
+	get_parent().set_physics_process.call_deferred(false)
+
+func _process(delta: float) -> void:
+	_time += delta
+	get_parent().position.x = _middle + sin(_time * TAU / seconds) * far
+end
+
+# while I hold space the player is invisible, as long as I hold a key
+node Node Hidden; under Player
+script Hidden
+extends Node
+
+func _process(_delta: float) -> void:
+	get_parent().modulate.a = 0.15 if Input.is_physical_key_pressed(KEY_SPACE) else 1.0
+end
+
+# every 3 seconds a new enemy appears on the right side, at a place
+node Timer MoreEnemies; wait_time 3; autostart true
+script MoreEnemies
+extends Timer
+
+@export var most := 8
+var _model: Node2D
+
+func _ready() -> void:
+	await get_tree().process_frame
+	_model = get_tree().get_first_node_in_group("enemy").duplicate()
+	timeout.connect(_more)
+
+func _more() -> void:
+	if get_tree().get_nodes_in_group("enemy").size() < most:
+		var enemy := _model.duplicate() as Node2D
+		enemy.position = Vector2(1100, randf_range(60, 590))
+		get_parent().add_child(enemy)
+end
+
+# the score turns gold when I have more than 10 points, the hearts blink when I have one life left, change the colour of a text
+node Node Gold; under Score
+script Gold
+extends Node
+
+@export var points := 10
+
+func _process(_delta: float) -> void:
+	var score := get_tree().get_first_node_in_group("score")
+	if score != null:
+		score.modulate = Color.GOLD if score.points > points else Color.WHITE
+end
+
+# the ball or box changes direction, gravity turns around when I press G
+node Node Gravity
+script Gravity
+extends Node
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_pressed() and not event.is_echo() and event.physical_keycode == KEY_G:
+		var space := get_viewport().world_2d.space
+		var now: Vector2 = PhysicsServer2D.area_get_param(space, PhysicsServer2D.AREA_PARAM_GRAVITY_VECTOR)
+		PhysicsServer2D.area_set_param(space, PhysicsServer2D.AREA_PARAM_GRAVITY_VECTOR, -now)
+end
+
+# the player blinks or flashes red when it loses a life, when it is hurt
+node Node Blink; under Player
+script Blink
+extends Node
+
+var _lives := -1
+
+func _process(_delta: float) -> void:
+	var health := get_tree().get_first_node_in_group("health")
+	if health == null:
+		return
+	if _lives > health.lives:
+		_blink()
+	_lives = health.lives
+
+func _blink() -> void:
+	for i in 5:
+		get_parent().modulate = Color(1, 0.3, 0.3, 0.4)
+		await get_tree().create_timer(0.1).timeout
+		get_parent().modulate = Color.WHITE
+		await get_tree().create_timer(0.1).timeout
+end
+
+# I win when all enemies are dead, when no enemy is left
+node CanvasLayer AllDead; visible false
+node Label Words; under AllDead; text "You win!"; layout full; horizontal_alignment 1; vertical_alignment 1; font_size 96; outline 16
+script AllDead
+extends CanvasLayer
+
+var _there := false
+
+func _process(_delta: float) -> void:
+	var left := get_tree().get_nodes_in_group("enemy").size()
+	_there = _there or left > 0
+	if _there and left == 0:
+		show()
+end

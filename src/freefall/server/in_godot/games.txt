@@ -1,0 +1,126 @@
+# platformer
+add sky
+add cloud; at 220 110; z_index -5
+add cloud; at 860 160; z_index -5
+add cloud; at 1500 90; z_index -5
+add cloud; at 2100 150; z_index -5
+add tree; at 420 516; z_index -2
+add bush; at 700 564; z_index -2
+add tree; at 1750 516; z_index -2
+add ground; Ground; at 650 616; wide 1300
+add ground; Ground2; at 1950 616; wide 960
+add platform; at 480 480
+add platform; at 760 380
+add moving platform; at 1000 300
+add platform; at 1400 470
+add platform; at 1640 370
+add platform; at 1900 280
+add coin; at 420 440
+add coin; at 480 440
+add coin; at 540 440
+add coin; at 720 340
+add coin; at 800 340
+add coin; at 1370 430
+add coin; at 1430 430
+add coin; at 1860 240
+add gem; at 1940 240
+add spikes; at 900 568
+add spikes; at 1650 568
+add walking enemy; Enemy; at 640 556
+add walking enemy; Enemy2; at 1900 556
+add goal; Goal; at 2360 536
+add platform player; Player; at 100 540
+add camera; limit_left 0; limit_right 2430; limit_bottom 648; limit_top -400
+add score
+add health
+say Walk with the arrows and jump with space. Jump on the enemies, collect the coins and reach the flag.
+
+# coin hunt
+add grass
+add edges
+add tree; at 200 170; z_index -1
+add tree; at 950 480; z_index -1
+add rock; at 700 150; z_index -1
+add bush; at 330 500; z_index -1
+add bush; at 860 230; z_index -1
+add player; Player; at 576 324
+add coin; at 120 90
+add coin; at 420 110
+add coin; at 1040 100
+add coin; at 1000 330
+add coin; at 760 560
+add coin; at 180 420
+add coin; at 480 580
+add gem; at 1080 590
+add enemy; Enemy; at 90 590; speed 110
+add spawner; Spawner; at 1060 60; each 5; most 4
+add score
+add health
+say Move with the arrows, collect the coins and run from the red ones.
+
+# pong
+node ColorRect Back; size 1152 648; color #101522
+node ColorRect Line; size 4 648; at 574 0; color #3C4660
+node Polygon2D You; polygon rect 18 110; at 40 324; color #4DA6FF
+node Polygon2D Computer; polygon rect 18 110; at 1112 324; color #E5484D
+node Polygon2D Ball; polygon circle 11; at 576 324; color #FFFFFF
+node CanvasLayer Points
+node Label Label; under Points; text "0   0"; layout top wide; horizontal_alignment 1; font_size 64; offset_top 16
+root script pong.gd
+say You are on the left: up and down.
+
+# breakout
+node ColorRect Back; size 1152 648; color #101522
+node Polygon2D Paddle; polygon rect 130 18; at 576 600; color #DFE6EE
+node Polygon2D Ball; polygon circle 10; at 576 576; color #FFFFFF
+add score
+add health
+root script breakout.gd
+say Move with the arrows or the mouse, space starts the ball.
+
+# snake
+add score
+node CanvasLayer Over
+node Label Words; under Over; text "Game over. Space starts again."; layout full; horizontal_alignment 1; vertical_alignment 1; font_size 48; outline 10; visible false
+root script snake.gd
+say Turn it with the arrows.
+
+# space shooter
+add stars
+add edges
+add spaceship; Ship; at 576 560
+node Node2D Aliens; script wave.gd
+node Sprite2D Picture; under Aliens; pic alien.svg
+add score
+add health
+say Fly with the arrows and shoot with space.
+
+# flappy bird
+add sky
+node Sprite2D Bird; pic bird.svg; at 260 300
+add score
+node CanvasLayer Over
+node Label Words; under Over; text "Game over. Space starts again."; layout full; horizontal_alignment 1; vertical_alignment 1; font_size 48; outline 10; visible false
+root script flappy.gd
+say Space makes it fly.
+
+# 3d world
+add sky
+add sun
+add floor
+add 3d player; Player; at 0 1 6
+add tree; at -6 1 -4
+add tree; at 7 1 -6
+add tree; at -9 1 3
+add ramp; at 4 0.6 1
+add platform; at 4 1.45 -3
+add box; at -3 0.5 0
+add box; at -3 1.5 0
+add ball; at 1 3 -4
+add coin; at 4 2.4 -3
+add coin; at -5 1 -1
+add coin; at 0 1 0
+add enemy; Enemy; at -8 1 -8; speed 2.5
+add score
+add health
+say Walk with the arrows and jump with space.

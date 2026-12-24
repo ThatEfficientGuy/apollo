@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css>
+<script>if(location.hash=="#dark")document.documentElement.classList.add("dark")</script>
+<style>body{height:820px}.win{position:absolute;border-radius:14px;background:var(--card);border:1px solid var(--edge);overflow:hidden}.win .bar{height:20px;background:var(--sky)}.b{position:absolute;width:44px;height:30px;border-radius:9px;background:var(--sky);display:grid;place-items:center;font-size:15px;color:var(--soft)}.b.hot{outline:3px solid var(--light);color:var(--accent)}</style>
+<body>
+<div style="position:absolute;left:70px;top:44px"><h1>How Apollo learns</h1><div class=sub>Two ways in, one memory. Everything stays in a small file on your PC that you can read and edit.</div></div>
+<svg class=lines><defs><marker id=a viewBox="0 0 12 12" refX=9 refY=6 markerWidth=5 markerHeight=5 orient=auto><path d="M2 1.5 L9.5 6 L2 10.5" style="stroke-width:2.6"/></marker><marker id=g viewBox="0 0 12 12" refX=9 refY=6 markerWidth=5 markerHeight=5 orient=auto><path d="M2 1.5 L9.5 6 L2 10.5" class=ok style="stroke-width:2.6"/></marker></defs>
+<path d="M522 330 H576" marker-end="url(#a)"/><path d="M522 622 H576" marker-end="url(#a)"/>
+<path d="M1012 330 C1050 330 1040 440 1078 440" marker-end="url(#g)" class=ok /><path d="M1012 622 C1050 622 1040 512 1078 512" marker-end="url(#g)" class=ok /></svg>
+<div class=card style="left:70px;top:196px;width:452px;height:270px"><h2><span class=n>A</span>You show it</h2><p>Point at a button and say “click on this one”, or say “let me show you” and do it once.</p>
+<div class=win style="left:28px;bottom:22px;width:394px;height:108px"><div class=bar></div><div class=b style="left:24px;top:46px">☰</div><div class=b style="left:80px;top:46px">⌕</div><div class="b hot" style="left:136px;top:46px">⇅</div><div class=b style="left:192px;top:46px">⋯</div><img src="mark.svg" style="position:absolute;left:156px;top:56px;height:46px"></div></div>
+<div class=card style="left:580px;top:196px;width:432px;height:270px"><h2>It remembers the button</h2><p>Not the spot on the screen. It keeps the button's name, or its picture and what stands beside it.</p><span class=say>“I see it: the button right of the search box.”</span></div>
+<div class=card style="left:70px;top:496px;width:452px;height:252px"><h2><span class=n>B</span>It works it out</h2><p>You ask for something new. It looks, tries, and checks the screen after each step.</p><div class=code><b>✓</b> click "Sort by"
+<b>✓</b> click "Size on disk"</div></div>
+<div class=card style="left:580px;top:496px;width:432px;height:252px"><h2>It keeps the way</h2><p>Only when the result was seen, or you said yes. Never passwords, never private text.</p><span class="pill ok">I'll remember how.</span></div>
+<div class=card style="left:1082px;top:270px;width:448px;height:410px"><h2><span class=n>✓</span>Next time</h2><p>Say it again, even in other words, in English or French. It finds the same button where it is <b style="color:var(--ink)">now</b> and goes straight there, without the AI model.</p><span class=say>“Trie mes jeux par taille”</span><br><span class="pill ok">I remembered how.</span><p style="margin-top:18px">Button gone or changed? It clicks nothing and asks. Say “that was wrong” and it forgets.</p></div>
+</body>

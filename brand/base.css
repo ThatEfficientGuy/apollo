@@ -1,0 +1,21 @@
+*{box-sizing:border-box;margin:0}
+:root{--ink:#102130;--soft:#5b7286;--card:#fff;--edge:#dbe8f1;--accent:#1f86c7;--light:#3ba7e8;--sky:#e6f3fc;--ok:#2fa86b;--warn:#d98b1f;--bg1:#fbfdff;--bg2:#dceefb;--code:#0f1b27;--glow:rgba(59,167,232,.18)}
+.dark{--ink:#eef6fc;--soft:#9db3c4;--card:#14202b;--edge:#25394a;--accent:#5bbcf2;--light:#5bbcf2;--sky:#1a2d3d;--ok:#4cc98a;--warn:#eab04e;--bg1:#0d1620;--bg2:#12283a;--code:#0a121a;--glow:rgba(59,167,232,.12)}
+body{font-family:"Segoe UI";color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));width:1600px;height:900px;position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1{font-size:60px;font-weight:700;letter-spacing:-1.8px;line-height:1.05}
+.sub{font-size:25px;color:var(--soft);margin-top:12px}
+.card{position:absolute;background:var(--card);border:1px solid var(--edge);border-radius:24px;padding:24px 26px;box-shadow:0 14px 34px rgba(24,84,128,.10)}
+.dark .card{box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.card h2{font-size:23px;font-weight:600;letter-spacing:-.3px;display:flex;align-items:center;gap:12px}
+.card p{font-size:17px;line-height:1.42;color:var(--soft);margin-top:9px}
+.n{width:34px;height:34px;border-radius:50%;background:var(--sky);color:var(--accent);display:grid;place-items:center;font-size:17px;font-weight:700;flex:none}
+.say{display:inline-block;background:var(--sky);color:var(--ink);border-radius:14px;padding:7px 14px;font-size:16.5px;margin-top:12px}
+.pill{display:inline-block;border-radius:20px;padding:4px 13px;font-size:15px;font-weight:600;background:var(--sky);color:var(--accent);margin:10px 6px 0 0}
+.pill.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.code{background:var(--code);border-radius:14px;color:#dcebf5;font:15.5px/1.75 Consolas;padding:14px 18px;margin-top:14px;white-space:pre}
+.code b{color:#5fd39b;font-weight:400}.code i{color:#7fa0b8;font-style:normal}
+svg.lines{position:absolute;inset:0;width:1600px;height:900px;overflow:visible}
+svg.lines path{fill:none;stroke:var(--light);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+svg.lines .dash{stroke-dasharray:1 10;stroke-width:4}
+svg.lines .ok{stroke:var(--ok)}
+.tag{position:absolute;font-size:16px;font-weight:600;color:var(--soft);text-align:center;line-height:1.25}

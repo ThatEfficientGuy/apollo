@@ -1,0 +1,444 @@
+# player, hero, top down player, character that moves in all directions | 2d
+CharacterBody2D Player; script top_down.gd; group player
+  Sprite2D Picture; pic player.svg
+  CollisionShape2D Shape; shape capsule 24 60
+
+# platform player, platformer player, jumping player, player that jumps, player that can jump, player that walks and jumps | 2d
+CharacterBody2D Player; script platformer.gd; group player
+  Sprite2D Picture; pic player.svg
+  CollisionShape2D Shape; shape capsule 22 62
+
+# square that moves, moving square, square player, cube that moves, box that moves, square i can move, square | 2d
+CharacterBody2D Square; script top_down.gd; group player
+  Polygon2D Picture; polygon rect 64 64; color #4DA6FF
+  CollisionShape2D Shape; shape rect 64 64
+
+# circle that moves, moving circle, ball that moves, circle player, circle | 2d
+CharacterBody2D Circle; script top_down.gd; group player
+  Polygon2D Picture; polygon circle 32; color #4DA6FF
+  CollisionShape2D Shape; shape circle 32
+
+# enemy, monster, enemy that follows the player, enemy that chases the player, chaser, zombie, bad guy | 2d
+CharacterBody2D Enemy; script follow.gd; group enemy
+  Sprite2D Picture; pic enemy.svg
+  CollisionShape2D Shape; shape circle 27
+
+# walking enemy, platform enemy, enemy that walks, enemy that patrols, patrolling enemy, goomba | 2d
+CharacterBody2D Enemy; script walker.gd; group enemy
+  Sprite2D Picture; pic enemy.svg
+  CollisionShape2D Shape; shape rect 52 50
+  Area2D Touch
+    CollisionShape2D Shape; shape rect 60 58
+
+# ground, floor, ground platform | 2d
+StaticBody2D Ground; at 576 616
+  Polygon2D Earth; polygon rect 1152 64; color #7A4A21
+  Polygon2D Grass; polygon rect 1152 16; position 0 -24; color #2F9E44
+  CollisionShape2D Shape; shape rect 1152 64
+
+# platform, ledge | 2d
+StaticBody2D Platform
+  Polygon2D Earth; polygon rect 200 32; color #7A4A21
+  Polygon2D Grass; polygon rect 200 12; position 0 -10; color #2F9E44
+  CollisionShape2D Shape; shape rect 200 32
+
+# moving platform, platform that moves, elevator | 2d
+AnimatableBody2D MovingPlatform; script to_and_fro.gd
+  Polygon2D Stone; polygon rect 160 28; color #868E96
+  CollisionShape2D Shape; shape rect 160 28
+
+# wall | 2d
+StaticBody2D Wall
+  Polygon2D Stone; polygon rect 32 200; color #868E96
+  CollisionShape2D Shape; shape rect 32 200
+
+# coin, coin to collect | 2d
+Area2D Coin; script coin.gd; group coin
+  Sprite2D Picture; pic coin.svg
+  CollisionShape2D Shape; shape circle 18
+
+# gem, diamond, ruby, emerald | 2d
+Area2D Gem; script coin.gd; points 5; group coin
+  Sprite2D Picture; pic gem.svg
+  CollisionShape2D Shape; shape circle 18
+
+# star, star to collect | 2d
+Area2D Star; script coin.gd; points 10; group coin
+  Sprite2D Picture; pic star.svg
+  CollisionShape2D Shape; shape circle 20
+
+# heart, extra life, life | 2d
+Area2D Heart; script heart.gd
+  Sprite2D Picture; pic heart.svg
+  CollisionShape2D Shape; shape circle 18
+
+# key | 2d
+Area2D Key; script key.gd
+  Sprite2D Picture; pic key.svg
+  CollisionShape2D Shape; shape rect 44 24
+
+# door, locked door | 2d
+StaticBody2D Door; script door.gd
+  Sprite2D Picture; pic door.svg
+  CollisionShape2D Shape; shape rect 64 96
+  Area2D Touch
+    CollisionShape2D Shape; shape rect 76 96
+
+# goal, flag, finish, exit, finish line, end of the level | 2d
+Area2D Goal; script goal.gd
+  Sprite2D Picture; pic flag.svg
+  CollisionShape2D Shape; shape rect 56 96
+
+# spikes, spike, trap | 2d
+Area2D Spikes; script hurts.gd
+  Sprite2D Picture; pic spikes.svg
+  CollisionShape2D Shape; shape rect 84 22; position 0 5
+
+# lava | 2d
+Area2D Lava; script hurts.gd
+  Polygon2D Picture; polygon rect 300 48; color #FF5A1F
+  Polygon2D Glow; polygon rect 300 10; position 0 -19; color #FFC83D
+  CollisionShape2D Shape; shape rect 300 40
+
+# crate, wooden box, box to push, box that falls, physics box | 2d
+RigidBody2D Crate
+  Sprite2D Picture; pic crate.svg
+  CollisionShape2D Shape; shape rect 56 56
+
+# ball, bouncing ball, ball that bounces | 2d
+RigidBody2D Ball; physics_material_override {bounce 0.8}
+  Sprite2D Picture; pic ball.svg
+  CollisionShape2D Shape; shape circle 23
+
+# tree | 2d
+Sprite2D Tree; pic tree.svg
+
+# bush | 2d
+Sprite2D Bush; pic bush.svg
+
+# rock, stone | 2d
+Sprite2D Rock; pic rock.svg
+
+# house | 2d
+Sprite2D House; pic house.svg
+
+# cloud | 2d
+Sprite2D Cloud; pic cloud.svg
+
+# car | 2d
+Sprite2D Car; pic car.svg
+
+# chest, treasure chest, treasure | 2d
+Area2D Chest; script coin.gd; points 20
+  Sprite2D Picture; pic chest.svg
+  CollisionShape2D Shape; shape rect 64 52
+
+# bomb | 2d
+Area2D Bomb; script hurts.gd
+  Sprite2D Picture; pic bomb.svg
+  CollisionShape2D Shape; shape circle 20
+
+# spaceship, ship, rocket, space ship | 2d
+CharacterBody2D Ship; script top_down.gd; speed 450; group player
+  Sprite2D Picture; pic ship.svg
+  CollisionShape2D Shape; shape circle 26
+  Node2D Gun; script gun.gd; straight_up true
+
+# alien, ufo | 2d
+CharacterBody2D Alien; script follow.gd; group enemy
+  Sprite2D Picture; pic alien.svg
+  CollisionShape2D Shape; shape circle 22
+
+# asteroid, meteor | 2d
+Area2D Asteroid; script hurts.gd; group enemy
+  Sprite2D Picture; pic asteroid.svg
+  CollisionShape2D Shape; shape circle 29
+
+# enemy spawner, spawner, spawner of enemies, spawner that makes enemies, more enemies all the time | 2d
+Node2D Spawner; script spawner.gd; at 1000 100
+
+# gun, weapon, shooting, bullets, shooter | child
+Node2D Gun; script gun.gd
+
+# camera that follows the player, following camera, camera, follow camera, camera that follows me | child
+Camera2D Camera; position_smoothing_enabled true
+
+# sky, blue sky, sky background, background | back
+CanvasLayer Sky; layer -10
+  TextureRect Picture; layout full; texture {new GradientTexture2D; fill_to Vector2(0, 1); gradient {new Gradient; colors PackedColorArray(0.36, 0.69, 0.98, 1, 0.85, 0.95, 1, 1)}}
+
+# stars, starry sky, night sky, space background, space | back
+CanvasLayer Space; layer -10
+  Node2D Stars; script stars.gd
+
+# score, score label, points, score counter, coin counter | ui
+CanvasLayer Score
+  Label Points; script score.gd; group score; text "Score: 0"; position 24 16; font_size 32; outline 8
+
+# health, lives, health bar, hearts, life counter, player health | ui
+CanvasLayer Health
+  Label Lives; script health.gd; group health; text "♥ ♥ ♥"; layout top right; font_size 40; font_color #FF4D6D; outline 8; offset_left -220; offset_right -24; offset_top 8; horizontal_alignment 2; grow_horizontal 0
+
+# countdown, countdown timer, time limit | ui
+CanvasLayer Time
+  Label Seconds; script countdown.gd; text "60"; layout top wide; horizontal_alignment 1; font_size 40; outline 8; offset_top 10
+
+# clock, stopwatch, time counter, timer on the screen | ui
+CanvasLayer Clock
+  Label Time; script clock.gd; text "0:00"; layout top wide; horizontal_alignment 1; font_size 40; outline 8; offset_top 10
+
+# title, big title | ui
+CanvasLayer Title
+  Label Words; text "My game"; layout top wide; horizontal_alignment 1; font_size 72; outline 12; offset_top 40
+
+# pause menu, pause | ui
+CanvasLayer PauseMenu; script pause.gd; layer 20
+  ColorRect Dark; layout full; color #000000A0
+  CenterContainer Middle; layout full
+    VBoxContainer Buttons; gap 12
+      Label Words; text "Paused"; font_size 56; horizontal_alignment 1
+      Button Go; text "Go on"; unique; font_size 28; custom_minimum_size 260 56
+      Button Again; text "Start again"; unique; font_size 28; custom_minimum_size 260 56
+      Button Quit; text "Quit"; unique; font_size 28; custom_minimum_size 260 56
+
+# main menu, start menu, title screen, menu, start screen | scene
+Control Menu; script menu.gd; layout full
+  ColorRect Back; layout full; color #1B2540
+  CenterContainer Middle; layout full
+    VBoxContainer Buttons; gap 16
+      Label Title; text "My game"; font_size 72; horizontal_alignment 1
+      Button Play; text "Play"; unique; font_size 32; custom_minimum_size 280 64
+      Button Quit; text "Quit"; unique; font_size 32; custom_minimum_size 280 64
+
+# 3d player, player, hero, character, third person player, platform player, player that jumps, player that can jump | 3d
+CharacterBody3D Player; script player3d.gd; group player; at 0 1 0
+  Node3D Look
+    MeshInstance3D Body; mesh capsule 0.4 1.8; paint #4DA6FF
+    MeshInstance3D Eyes; mesh box 0.5 0.14 0.1; paint #1B2233; position 0 0.5 -0.38
+  CollisionShape3D Shape; shape capsule 0.4 1.8
+  Camera3D Camera; position 0 5 7; rotation_degrees -32 0 0
+
+# first person player, fps player, first person character, first person controller, first person camera, fps controller | 3d
+CharacterBody3D Player; script first_person.gd; group player; at 0 1 0
+  CollisionShape3D Shape; shape capsule 0.4 1.8
+  Camera3D Camera; position 0 0.7 0
+
+# cube that moves, square that moves, moving cube, cube player, box that moves, cube i can move | 3d
+CharacterBody3D Cube; script player3d.gd; group player; at 0 0.5 0
+  MeshInstance3D Look; mesh box 1 1 1; paint #4DA6FF
+  CollisionShape3D Shape; shape box 1 1 1
+  Camera3D Camera; position 0 5 7; rotation_degrees -32 0 0
+
+# floor, ground | 3d
+StaticBody3D Floor; at 0 -0.25 0; group background
+  MeshInstance3D Look; mesh box 30 0.5 30; paint #5FAE57
+  CollisionShape3D Shape; shape box 30 0.5 30
+
+# platform, ledge | 3d
+StaticBody3D Platform; at 0 1 0
+  MeshInstance3D Look; mesh box 3 0.4 3; paint #B9803F
+  CollisionShape3D Shape; shape box 3 0.4 3
+
+# wall | 3d
+StaticBody3D Wall; at 0 1.5 0
+  MeshInstance3D Look; mesh box 6 3 0.3; paint #ADB5BD
+  CollisionShape3D Shape; shape box 6 3 0.3
+
+# ramp, slope | 3d
+StaticBody3D Ramp; at 0 0.6 0; rotation_degrees 20 0 0
+  MeshInstance3D Look; mesh box 3 0.3 5; paint #B9803F
+  CollisionShape3D Shape; shape box 3 0.3 5
+
+# box, cube, crate, physics box, box that falls | 3d
+RigidBody3D Box; at 0 0.5 0
+  MeshInstance3D Look; mesh box 1 1 1; paint #B9803F
+  CollisionShape3D Shape; shape box 1 1 1
+
+# ball, sphere, bouncing ball, ball that bounces | 3d
+RigidBody3D Ball; at 0 3 0; physics_material_override {bounce 0.7}
+  MeshInstance3D Look; mesh sphere 0.5; paint #FF7A1A
+  CollisionShape3D Shape; shape sphere 0.5
+
+# coin, coin to collect | 3d
+Area3D Coin; script coin3d.gd; group coin; at 0 1 0
+  MeshInstance3D Look; mesh cylinder 0.4 0.08; paint #FFC83D metal; rotation_degrees 90 0 0
+  CollisionShape3D Shape; shape sphere 0.5
+
+# enemy, monster, enemy that follows the player, enemy that chases the player, chaser, zombie, bad guy | 3d
+CharacterBody3D Enemy; script follow3d.gd; group enemy; at 0 1 0
+  MeshInstance3D Look; mesh capsule 0.4 1.8; paint #E5484D
+  CollisionShape3D Shape; shape capsule 0.4 1.8
+
+# tree | 3d
+StaticBody3D Tree; at 0 1 0
+  MeshInstance3D Trunk; mesh cylinder 0.18 2; paint #7A4A21
+  MeshInstance3D Leaves; mesh sphere 1.1; position 0 1.6 0; paint #2F9E44
+  CollisionShape3D Shape; shape cylinder 0.25 2
+
+# sun, sunlight, light, directional light | 3d
+DirectionalLight3D Sun; at 0 8 0; rotation_degrees -50 35 0; shadow_enabled true; light_energy 0.75
+
+# sky, blue sky, environment, world environment, background | 3d
+WorldEnvironment Sky; environment {new Environment; background_mode 2; ambient_light_source 2; ambient_light_color Color(0.75, 0.85, 1, 1); ambient_light_energy 0.45; sky {new Sky; sky_material {new ProceduralSkyMaterial; sky_top_color Color(0.3, 0.58, 0.95, 1); sky_horizon_color Color(0.8, 0.92, 1, 1); ground_horizon_color Color(0.8, 0.92, 1, 1); ground_bottom_color Color(0.55, 0.75, 0.9, 1)}}}
+
+# edges, walls around the screen, borders, screen borders, border | 2d
+StaticBody2D Edges; at 0 0; group background
+  CollisionShape2D Top; shape rect 1232 40; position 576 -20
+  CollisionShape2D Bottom; shape rect 1232 40; position 576 668
+  CollisionShape2D Left; shape rect 40 728; position -20 324
+  CollisionShape2D Right; shape rect 40 728; position 1172 324
+
+# grass, grass background, meadow, field | back
+CanvasLayer Field; layer -10
+  ColorRect Grass; layout full; color #7BC96F
+
+# dash, dash ability | on
+Node Dash; script dash.gd
+
+# sprint, run ability | on
+Node Sprint; script sprint.gd
+
+# trail, trail of dots | on
+Node2D Trail; script trail.gd
+
+# spin, rotation | on
+Node Spin; script spin.gd
+
+# float, bob | on
+Node Float; script bob.gd
+
+# pulse | on
+Node Pulse; script pulse.gd
+
+# rainbow | on
+Node Rainbow; script rainbow.gd
+
+# look at mouse, aim | on
+Node Aim; script to_mouse.gd
+
+# follow mouse | on
+Node FollowMouse; script at_mouse.gd
+
+# wrap around | on
+Node WrapAround; script wrap.gd
+
+# stay on screen | on
+Node StayOnScreen; script stay.gd
+
+# wander | on
+Node Wander; script wander.gd
+
+# chase | on
+Node Chase; script chase.gd
+
+# to level | on
+Area2D ToLevel; script to_level.gd
+  CollisionShape2D Shape; shape rect 76 100
+
+# tempo | on
+Node Tempo; script tempo.gd
+
+# patrol | on
+Node Patrol; script patrol.gd
+
+# run away | on
+Node RunAway; script flee.gd
+
+# magnet, coin magnet | on
+Node Magnet; script magnet.gd
+
+# enemy gun, shoots at the player | on
+Node2D Shoots; script shoots.gd
+
+# explosion, explode, explosion effect | on
+Node2D Explosion; script explode.gd
+
+# speech bubble, dialogue, dialog, words above | on
+Label Says; script says.gd; text "Hello!"; font_size 22; outline 6; horizontal_alignment 1
+
+# respawn | on
+Node Respawn; script respawn.gd
+
+# day and night, day and night cycle, day night cycle | back
+CanvasModulate DayAndNight; script day.gd
+
+# falling coins, coins that fall from the sky, rain of coins, falling things | 2d
+Node2D Falling; script falls.gd; at 0 0
+
+# rain, rain effect | ui
+CanvasLayer Rain; layer 5
+  CPUParticles2D Drops; position 576 -20; amount 320; lifetime 1.0; preprocess 1.0; emission_shape 3; emission_rect_extents Vector2(700, 5); direction Vector2(-0.12, 1); spread 1; gravity Vector2(0, 0); initial_velocity_min 750; initial_velocity_max 950; scale_amount_min 2.5; scale_amount_max 4; color #9BD0FFE0
+
+# snow, snow effect, snowflakes | ui
+CanvasLayer Snow; layer 5
+  CPUParticles2D Flakes; position 576 -20; amount 160; lifetime 8.0; preprocess 8.0; emission_shape 3; emission_rect_extents Vector2(700, 5); direction Vector2(0, 1); spread 20; gravity Vector2(0, 0); initial_velocity_min 60; initial_velocity_max 130; scale_amount_min 3; scale_amount_max 7; color #FFFFFFE0
+
+# fire, flames, campfire, torch | 2d
+CPUParticles2D Fire; amount 60; lifetime 0.7; emission_shape 1; emission_sphere_radius 12; direction Vector2(0, -1); spread 18; gravity Vector2(0, -160); initial_velocity_min 40; initial_velocity_max 110; scale_amount_min 6; scale_amount_max 14; color_ramp {new Gradient; colors PackedColorArray(1, 0.85, 0.3, 1, 1, 0.3, 0.05, 0)}
+
+# smoke | 2d
+CPUParticles2D Smoke; amount 30; lifetime 2.0; emission_shape 1; emission_sphere_radius 8; direction Vector2(0, -1); spread 15; gravity Vector2(0, -40); initial_velocity_min 20; initial_velocity_max 50; scale_amount_min 8; scale_amount_max 18; color_ramp {new Gradient; colors PackedColorArray(0.6, 0.6, 0.6, 0.7, 0.6, 0.6, 0.6, 0)}
+
+# boss, end boss, final boss, big boss | 2d
+CharacterBody2D Boss; script boss.gd; at 576 130
+  Sprite2D Picture; pic enemy.svg; scale 2.4 2.4
+  CollisionShape2D Shape; shape circle 64
+  Node2D Shoots; script shoots.gd; each 1.0
+
+# trampoline, jump pad, spring, bouncer | 2d
+Area2D Trampoline; script trampoline.gd
+  Polygon2D Picture; polygon rect 100 18; color #FF5CA8
+  CollisionShape2D Shape; shape rect 100 24
+
+# water, pool, lake | 2d
+Area2D Water; script water.gd
+  Polygon2D Picture; polygon rect 300 120; color #2F80EDA0
+  CollisionShape2D Shape; shape rect 300 120
+
+# ladder | 2d
+Area2D Ladder; script ladder.gd
+  Sprite2D Picture; pic ladder.svg
+  CollisionShape2D Shape; shape rect 40 220
+
+# game over screen, game over, game over menu, death screen | ui
+CanvasLayer GameOver; script game_over.gd; layer 30
+  ColorRect Dark; layout full; color #000000B0
+  CenterContainer Middle; layout full
+    VBoxContainer Buttons; gap 16
+      Label Words; text "Game over"; font_size 72; horizontal_alignment 1
+      Button Again; text "Play again"; unique; font_size 28; custom_minimum_size 260 56
+
+# all coins, win with all coins | ui
+CanvasLayer AllCoins; script all_coins.gd; layer 15
+  Label Words; text "You win!"; layout full; font_size 96; outline 16; horizontal_alignment 1; vertical_alignment 1
+
+# restart key, restart button | ui
+Node Restart; script restart.gd
+
+# checkpoint, check point, save point | 2d
+Area2D Checkpoint; script checkpoint.gd
+  Sprite2D Picture; pic flag.svg
+  CollisionShape2D Shape; shape rect 56 96
+
+# speed boost, speed power up, power up, boost | 2d
+Area2D Boost; script boost.gd
+  Sprite2D Picture; pic star.svg
+  CollisionShape2D Shape; shape rect 36 36
+
+# back to start | on
+Node BackToStart; script back_to_start.gd
+
+# falls | on
+Node Fall; script fall.gd
+
+# hurts | on
+Node Hurts; script hurt.gd
+
+# blink | on
+Node Blink; script blink.gd
+
+# shake | on
+Node Shake; script shake.gd
+
+# wall jump | on
+Node WallJump; script wall_jump.gd

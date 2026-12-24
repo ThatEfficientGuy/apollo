@@ -1,0 +1,18 @@
+name: Something went wrong
+description: Apollo did the wrong thing, nothing, or crashed
+labels: [bug]
+body:
+  - type: input
+    attributes: { label: What did you say?, placeholder: "“Put the subtitles in English”" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What did Apollo do?, description: "And what did you expect?" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: In which program or on which website? }
+  - type: input
+    attributes: { label: Your PC, placeholder: "Apollo 0.5.0, Windows 11, RTX 3060 12 GB, Qwen 3.5 9B" }
+  - type: textarea
+    attributes:
+      label: History (optional)
+      description: "The last file in %APPDATA%\\Apollo\\history\\active. Read it first and remove what is private: it holds what you said and names from your screen."
