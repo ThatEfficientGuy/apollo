@@ -22,6 +22,7 @@
 
 Apollo is a voice assistant that **uses your computer the way you do**. It listens, looks at the screen, moves the mouse and types. Say *“put the subtitles in English”*, *“make a gear with 30 teeth”* or *“summarize this page”*, and watch it happen.
 
+- **It is built for Windows.** Many assistants that use your computer for you started on the Mac. Apollo is made for Windows, and only for Windows.
 - **It learns.** Point at a button and say *“click on this one”*. It remembers the button, not the spot, and finds it again when the window has moved.
 - **It runs on your PC.** The AI model, your voice, your lessons: all local. No account, no subscription, no key.
 - **It asks before it matters.** Sending, deleting and paying need your yes. Press <kbd>Esc</kbd> twice and it stops.
