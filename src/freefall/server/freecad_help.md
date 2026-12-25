@@ -2,6 +2,32 @@
 # words in the question (a regular expression) | the way | what Apollo does when he is told so
 # The first line that fits is told. Every “Menu > Command” here is looked up in the real FreeCAD by a test, and every
 # sentence in the last column is one that Apollo understands.
+(?:see|look at|show) .*(?:back|left|right|front|bottom|underneath|behind|other side)|vue (?:de |arri[èe]re) | Press 1 for the front, 2 top, 3 right, 4 back, 5 bottom, 6 left, and 0 for the corner. | show it from the back
+refresh|recompute|(?:update|recalculate) (?:the |my )?(?:drawing|part|model|it) | Choose Edit > Recompute, or press F5. |
+rename|(?:another|new) name|name of (?:the |a |my )?(?:part|body|sketch) | Click it in the tree on the left, press F2, and type the new name. | rename it to lid
+(?:make|makes|turn|turns|get) (?:it|this|the sketch|a sketch|them) (?:(?:in)?to )?(?:a )?solid | Close the sketch, leave it selected, and choose Part Design > Additive Features > Pad. Give the height. | pad it 10 mm
+(?:picture|image|screenshot|photo) of | Choose Tools > Save Image, and give it a size and a name. |
+(?:draw|make|add) (?:a |an |some |two )?(?:circles?|cercle)\b(?!.*(?:same|equal)) | In an open sketch choose Sketch > Geometries > Circle From Center. Click the middle, then the edge. | draw a circle 20 wide
+(?:make|turn|paint|color) (?:it|this|the part|that) (?:red|green|blue|yellow|black|white|gr[ae]y|orange|pink|purple|brown) | Click the part, then View > Appearance. | make it blue
+show (?:everything|all of it|the whole)|see (?:everything|all of it|the whole) | Press V then F: the whole part fits in the view. | fit everything on the screen
+background | Choose Edit > Preferences, Display, the page Colors: Background Color is there. | open the preferences
+(?:new|empty|blank) (?:project|document|file|drawing)|start (?:from (?:zero|scratch|nothing)|over)|nouveau (?:document|projet) | Choose File > New Document, or press Ctrl + N. Then Part Design > New Body, and a sketch in it, is the usual start. | make a new drawing
+(?:open|load|import)(?!.*\b(?:change|edit|modify|solid)\b).*(?:step|stp|stl|3mf|files?)|ouvrir .*fichier | Choose File > Open, or press Ctrl + O, and pick the file. To put it into the drawing that is open, take File > Import. |
+(?:scale|resize) (?:a |the |my |it|this)|same shape but (?:bigger|smaller) | Choose Part > Scale in the Part workbench, and give the factor: 2 is twice as big. | go to the part workbench
+(?:select|pick|choose) (?:an? |the |several |more |two )*(?:edges?|faces?|sides?|corners?) | Click it in the view: it turns green. Hold Ctrl for more than one. |
+(?:see|find|know|get|read) .*(?:volume|weight|mass|how heavy) | Ask me: “how heavy is it”. By hand, choose Tools > Measure and click the part. | how heavy is it
+\bcolou?r\b | Click the part, then View > Appearance. | make it blue
+(?:change|set|switch|choose).*\blanguage\b|\blanguage of (?:freecad|the (?:program|menus?))|langue | Choose Edit > Preferences, the page General: Language is there. FreeCAD changes at once. | open the preferences
+dark (?:mode|theme)|light (?:mode|theme)|\bthemes?\b|th[èe]me|mode sombre | Choose Edit > Preferences, the page General: Theme is there, light or dark. | open the preferences
+(?:inch(?:es)?|units?|centimet\w+|pouces?|unit[ée]s?)\b | Choose Edit > Preferences, the page General: change Default unit system there. | open the preferences
+mouse .*(?:like|style|works?|turns?|setting)|navigation style | Choose Edit > Preferences, Display, the page Navigation: 3D navigation says how the mouse turns the view. The style is also at the bottom right of the window. |
+add-?ons?|plug-?ins?|extensions? | Choose Tools > Addon Manager, pick one and press Install. FreeCAD wants to start again afterwards. | open the addon manager
+spreadsheet|table of (?:sizes|numbers)|tableur | Choose View > Workbench > Spreadsheet and make a new sheet. Right-click a cell, choose Properties and give it an Alias. In the field of a size write = and then Spreadsheet, a dot and that name. | go to the spreadsheet workbench
+(?:dimensions?|sizes?|measures?) (?:on|in|to|onto) (?:a |the |my )?(?:drawing|page|paper|plan) | Choose View > Workbench > TechDraw: make a page there, put a view of the part on it, then add its dimensions from the menu TechDraw. | go to techdraw
+(?:parts?|pieces) .*(?:that )?(?:moves?|turns?|slides?|joints?|hinge)|(?:hinge|joint)s? | Choose View > Workbench > Assembly, make a new assembly there, insert the parts and join them with a joint. | go to the assembly workbench
+(?:see|look) inside|cut (?:it |the part )?in half to|cross[- ]?section|section view|clip(?:ping)? | Choose View > Clipping View: it cuts the picture open, and your part stays whole. | open the clipping view
+(?:rotate|turn|spin|move|orbit) (?:the |my )?(?:view|camera)|tourner la vue | Hold the middle mouse button, press the right one too, and move the mouse. The wheel zooms. Or press 1 to 6 for the sides and 0 for the corner. | show it from the top
+macros?\b.*|(?:record|repeat) .*(?:steps|commands) | Choose Macro > Record Macro, do your steps, and stop it in the same menu. Macro > Macros plays them again. |
 tech(?:nical)? ?draw|on paper|blueprint|plan (?:for|to) print|(?:drawing|sheet) with dimensions|dessin technique | Choose View > Workbench > TechDraw: there a page is made of the part, with its views and dimensions. |
 strong|strength|stress|break|bend|simulat|r[ée]sistance | Choose View > Workbench > FEM: there a force is put on the part and it shows where it bends. It takes some time to learn. |
 assembl | Choose View > Workbench > Assembly, make a new assembly there, insert the parts and join them. |

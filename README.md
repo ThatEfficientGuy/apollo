@@ -28,7 +28,7 @@ Apollo is a voice assistant that **uses your computer the way you do**. It liste
 - **It is free, and all of it is here.** MIT license, code, tests and the reasons behind it.
 
 > [!NOTE]
-> This is the first public version, made by one person, and it is still in development. It makes mistakes. [What it can't do yet](#not-there-yet) is written down just as plainly as what it can.
+> This is an early version, made by one person, and it is still in development. It makes mistakes. [What it can't do yet](#not-there-yet) is written down just as plainly as what it can.
 
 Apollo relies heavily on the work of **[Freefall](https://github.com/walidboulanouar/freefall)**, an open source voice and screen agent. [More about that](#built-on-freefall).
 
@@ -62,8 +62,8 @@ Hold <kbd>Ctrl</kbd>+<kbd>Space</kbd> and talk, press <kbd>Alt</kbd>+<kbd>Space<
 | **Spotify, Discord, Steam** | “Play One More Time by Daft Punk” · “Mute me” · “What's unread?” · “Open the store page of Hades” |
 | **Files** | “Rename this to holiday” · “Move the last download to my desktop” · “Zip these” · “Undo” |
 | **Blender** | “Make a castle” · “Make it red” · “Put three trees around it” |
-| **Godot** | “Make a platformer game” · “You win when all the coins are collected” · “Make the enemy chase me” |
-| **FreeCAD** | “Make a box 40 by 30 by 10” · “Drill a 4 mm hole in each corner” · “Export it for printing” |
+| **Godot** | “Make a platformer game” · “You win when all the coins are collected” · “Make the enemy chase me” · “Where do I change the gravity?” · “Show me around” |
+| **FreeCAD** | “Make a box 40 by 30 by 10” · “Drill a 4 mm hole in each corner” · “Export it for printing” · “Which workbench is for a house?” |
 | **Paint** | “Draw a red car on a green field” · “Make it bigger” · “Undo” |
 
 And in any other program: it reads the names of the buttons, looks at the picture, and works it out. Not sure what to say? Ask **“What can I say here?”**
@@ -121,17 +121,20 @@ The idea in one sentence: **a small model on your PC is slow and sometimes wrong
   </tr>
 </table>
 
-## Speed and sharpness
+## Speed
 
-Apollo starts with the **full resolution of your screen**, so that it can read everything. If looking takes too long, choose less detail under *Settings → Brain → More options*:
+Most requests need **no picture at all**: Windows tells Apollo the names of the buttons and the text on your screen. Only when that is not enough does the model look at the screen itself.
 
-| | A look at a full screen¹ | |
+| What you ask¹ | How Apollo does it | Time |
 |---|---|---|
-| **Full detail** (at the start) | about 8 s | Reads the smallest text |
-| **Balanced** | about 3 s | Small text gets harder to read |
-| **Fastest** | less | Misses small text and small buttons |
+| Something it knows, a button with a name | without a picture, mostly without the model | well under 1 s |
+| Something new that it has to work out | the model reads the list of what is on the screen | about 3 s; under 1 s the next time |
+| An icon without a name | the model looks at a small picture | about 3.5 s |
+| A question about the picture itself | the model looks at the whole screen | the slowest kind; quicker at *Balanced* |
 
-<sub>¹ Qwen 3.5 9B on a GTX 1080 Ti from 2017; newer cards are faster. Only what needs a look at the picture costs this. Requests Apollo knows take a fraction of a second at every setting.</sub>
+<sub>¹ Qwen 3.5 9B on a GTX 1080 Ti from 2017; newer cards are faster. 81 requests from a real test, said again on a simulated PC: half were done within 0.4 s, the slowest took 5 s.</sub>
+
+How closely it looks at a whole screen can be changed under *Settings → Brain → More options*: *Full detail* (at the start) reads the smallest text, *Balanced* and *Fastest* are quicker and miss small things.
 
 Which model for which PC: [choosing models](docs/choosing-models.md).
 
@@ -157,9 +160,10 @@ Honestly, and in the order it matters:
 - **It makes mistakes.** Of 81 real sentences from one evening of use, replayed on a simulated screen, about 73 went right. When it doesn't know, it should ask; sometimes it still guesses.
 - **Icons without a name are hard.** Asked to find an icon in a picture, the recommended model found 15 of 30. Teaching it the button helps.
 - **Noise, accents and names.** Misheard app names are repaired often, not always.
-- **Paint and FreeCAD** know many commands, but complicated parts and free drawing don't work. It can't crop or resize a picture yet.
+- **Making things** starts from ready pieces: 270 builds for Blender, 75 drawings for Paint, 40 parts for FreeCAD, and the pieces of a game for Godot. Simple shapes and holes in FreeCAD take any size. A whole game or machine of its own design, complicated parts and free drawing don't work. It can't crop or resize a picture yet.
 - **Playing games.** It solved a box puzzle and won a card fight, both made for the test. It can't play your Steam library.
-- **Little tested:** Windows 11, PCs without an NVIDIA card, more than one screen, languages other than English and French, sites behind a login.
+- **Windows 11:** installed and working in a first try, but not fully tested yet.
+- **Little tested:** PCs without an NVIDIA card, more than one screen, languages other than English and French, sites behind a login.
 - **Some menus stay invisible** to it when a program draws them in its own way, for example a few in Steam.
 
 **In development:** faster local models · better understanding of icons · longer tasks with many steps · sharing lessons with others. Ideas and bugs are welcome in the [issues](https://github.com/ThatEfficientGuy/apollo/issues).

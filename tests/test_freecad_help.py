@@ -4,6 +4,8 @@ test_freecad_window.py looks every command up in FreeCAD itself."""
 
 import asyncio
 
+from types import SimpleNamespace
+
 import pytest
 
 from freefall.server import freecad
@@ -26,10 +28,12 @@ def test_the_way_that_is_told(said, told):
     assert way is not None and any(t in way[0] for t in told.split("|")), way
 
 
-def test_what_he_offers_to_do_is_understood():
+def test_what_he_offers_to_do_is_understood(monkeypatch):
+    session = SimpleNamespace(platform="windows", owner=True, front_app=lambda: "FreeCAD", cfg=None)
+    monkeypatch.setattr(freecad, "linked", lambda: 1)
     for words, told, say in freecad.ways():
         assert told.endswith("."), told
-        assert not say or freecad.understood(say) is not None, say
+        assert not say or freecad.understood(say) is not None or freecad.read(session, say) is not None, say
         assert len(told.split()) <= 48, (len(told.split()), told)
     assert len(freecad.ways()) > 45
 

@@ -21,7 +21,7 @@ import uuid
 from pathlib import Path
 
 from ..instant import InstantError, Intent
-from . import godot_rules, blender, pc, pieces, playing
+from . import godot_rules, blender, pc, pieces, playing, uimap
 from .questions import Question
 
 _I = re.I
@@ -470,7 +470,7 @@ def understood(text: str) -> tuple[str, ...] | None:
         return None if how[1] == "code" and re.search(r"\b(?:editor|inspector|dock|viewport|[ée]diteur)\b", t, _I) else how
     if _full(r"(?:fix|repair|corrige[rz]?|r[ée]pare[rz]?)(?: it| that| this| the (?:error|mistake|bug|problem)s?| (?:l'erreur|le bug|[çc]a))?", t):
         return ("plan",)
-    if re.search(r"\b(?:window|editor|taskbar|screen brightness|browser|desktop|fen[êe]tre|[ée]diteur)\b", t, _I):
+    if re.search(r"\b(?:window|editor|taskbar|screen brightness|browser|desktop|fen[êe]tre|[ée]diteur)\b", t, _I) and not re.search(r"\d{3,4} ?(?:by|x|×|par) ?\d{3,4}", t):
         return None  # Godot's window, not the game
     if (ops := _several(_in_our_words(t))) is not None:
         return ("do", json.dumps(ops))
@@ -520,8 +520,30 @@ _PICK = re.compile(
 )
 
 
-def read(session, text: str) -> Intent | None:
-    """Godot is in front, or named in the request, and this is for it."""
+_OWN = {"run", "stop", "save", "screen", "scene", "open", "edit", "main", "window", "title", "new level"}  # done as before
+_NOT_GODOT = re.compile(r"\b(?:apollo|freefall|computer|pc|discord|spotify|steam|brave|browser|internet|wi-?fi|weather|e-?mail|message|friend|volume|money|cook|recipe|minecraft|unity|blender|paint|excel|word|youtube|google|chatgpt|phone number|today|tomorrow|ordinateur|m[ée]t[ée]o|he|she|they|president|capital)\b", _I)
+
+
+def _of_the_window(text: str, how: tuple[str, ...] | None) -> tuple[str, ...] | None:
+    """What is asked about Godot's own window, its words and its ways."""
+    if (about := uimap.asks(text)) is None or _NOT_GODOT.search(re.sub(r"\b(?:run|test|start) .{0,20}on (?:my |the )?pc\b", "", text, flags=_I)):
+        return None
+    if how is None:
+        return about
+    if about[0] == "name":
+        return None
+    if about[0] == "menu" or about[0] == "press" and uimap.word("godot", about[1], "panel") and how[0] == "do" and not any(o["do"] in ("screen", "open", "edit") for o in json.loads(how[1])):
+        return about  # "hide the output panel" is no node called so
+    if how[0] == "do" and any(o["do"] in _OWN for o in json.loads(how[1])) or how[0] in ("undo", "redo"):
+        return None
+    if about[0] == "how":  # "how do I jump?" is about the game, "how do I run it?" is not
+        return about if any(p.search(uimap._plain(text)) for p, *_ in uimap.ways_of("godot")) and not re.search(r"\b(?:play|win|lose|jump|shoot|score|die|dash|attack)\b", text, _I) else None
+    return about
+
+
+def read(session, text: str, window: bool = True) -> Intent | None:
+    """Godot is in front, or named in the request, and this is for it.
+    `window`: also what is asked about Godot's own window (uimap.py)."""
     if getattr(session, "platform", None) != "windows" or not getattr(session, "owner", False) or len(text) > 700:
         return None
     here = str(session.front_app() or "").casefold().startswith("godot")
@@ -545,6 +567,8 @@ def read(session, text: str) -> Intent | None:
         # In the game that runs, or else as before: "move the player to the left"
         # is a change of the scene while nothing runs.
         return Intent("godot", text=text, keys=("play", json.dumps(steps), json.dumps(how or None)))
+    if window and here and (about := _of_the_window(text, how)) is not None and link() is not None:
+        return Intent("godot", text=text, keys=("window", json.dumps(about), json.dumps(how)))
     if how is None:
         return None
     if how[0] in ("undo", "redo") and time.monotonic() > _undone_until:
@@ -745,7 +769,7 @@ async def ask(folder: Path, request: str, most: float = 20.0, **more):
 
 
 ADDON = "res://addons/apollo/plugin.cfg"
-_OURS = ("plugin.cfg", "plugin.gd", "try.gd")
+_OURS = ("plugin.cfg", "screen.gd", "plugin.gd", "try.gd")
 
 
 def put_in(folder: Path) -> None:
@@ -1912,6 +1936,24 @@ async def run(session, b, intent: Intent) -> str | None:
         return await _join(session, intent)
     _used = folder
     look = await ask(folder, "look")
+    if how == "window":
+        about, other = json.loads(more[0]), json.loads(more[1])
+        # "What does the enemy do" is about the enemy that is in the scene.
+        node = next((n for n in look["nodes"] if about[0] == "where" and uimap._key(n["name"]) == uimap._key(about[1])), None)
+        if node is not None:
+            over = str(node.get("parent") or "")
+            return f"{node['name']} is in the Scene panel on the left{', right under the top one' if over == '.' else ', under ' + over.rsplit('/', 1)[-1] if over else ', at the very top'}."
+        in_scene = other and about[0] in ("does", "where", "press") and any(uimap._key(n["name"]) == uimap._key(about[1]) for n in look["nodes"])
+        try:
+            told = None if in_scene else await uimap.answer(uimap.Godot(folder), session, tuple(about), intent.text)
+        except InstantError as exc:
+            if "unknown request" not in str(exc):
+                raise
+            await asyncio.to_thread(_renew, folder)  # an older helper: there from Godot's next start on
+            told = None
+        if told is not None or other is None:
+            return told
+        how, *more = other
     title = f"{int(time.time() * 10) % 100000}: {intent.text[:40]}"
     if how == "play":
         (steps, sure), other = json.loads(more[0]), json.loads(more[1])

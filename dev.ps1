@@ -2,12 +2,12 @@
 .SYNOPSIS
   Build, run and test Apollo from this folder.
 .EXAMPLE
-  .\dev.cmd setup | run | test [python|rust] | installer -Version 0.5.0
+  .\dev.cmd setup | run | test [python|rust] | installer -Version 0.5.1
 #>
 param(
   [Parameter(Mandatory)] [ValidateSet("setup", "run", "test", "installer")] [string] $Do,
   [ValidateSet("", "python", "rust")] [string] $Part = "",
-  [string] $Version = "0.5.0"
+  [string] $Version = "0.5.1"
 )
 $ErrorActionPreference = "Stop"
 $Root = $PSScriptRoot

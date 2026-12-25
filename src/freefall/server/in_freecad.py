@@ -1567,8 +1567,15 @@ def commands():
             if a.menu():
                 walk(a.menu(), [*path, text])
             elif text:
-                seen.add(text)
-                out.append({"path": [*path, text], "keys": a.shortcut().toString(), "tip": tidy(a.toolTip())[:160], "on": a.isEnabled()})
+                # Its name inside FreeCAD, in English also when the window is not.
+                command = gui().Command.get(a.objectName()) if a.objectName() else None
+                info = command.getInfo() if command else {}
+                english = tidy(info.get("menuText")).rstrip("…. ")
+                seen.update((text, english))
+                row = {"path": [*path, text], "id": a.objectName(), "en": english or text, "keys": a.shortcut().toString(), "tip": tidy(info.get("toolTip") or a.toolTip())[:160], "on": a.isEnabled()}
+                if a.isCheckable():
+                    row["ticked"] = a.isChecked()
+                out.append(row)
 
     for a in gui().getMainWindow().menuBar().actions():
         if a.menu() and a.isVisible():
@@ -1584,6 +1591,113 @@ def commands():
                 seen.add(text)
                 out.append({"path": [text], "in": name.split("_")[0], "keys": str(command.getShortcut() or ""), "tip": tidy(info.get("toolTip"))[:160], "on": False})
     return out
+
+
+def _on_screen(widget):
+    from PySide import QtCore
+
+    at, by = widget.mapToGlobal(QtCore.QPoint(0, 0)), widget.devicePixelRatioF()
+    return [round(v * by) for v in (at.x(), at.y(), widget.width(), widget.height())]
+
+
+def _docks():
+    from PySide import QtWidgets
+
+    out = {}
+    for d in gui().getMainWindow().findChildren(QtWidgets.QDockWidget):
+        if d.windowTitle() and d.objectName():
+            out[{"Combo View": "Model", "Tree view": "Model", "Property view": "Property View", "Report view": "Report View", "Selection view": "Selection View", "Python console": "Python Console"}.get(d.objectName(), d.objectName())] = d
+    return out
+
+
+def _workbenches():
+    out = {}
+    for key, bench in gui().listWorkbenches().items():
+        name = {"PartDesignWorkbench": "Part Design", "TechDrawWorkbench": "TechDraw", "FemWorkbench": "FEM", "OpenSCADWorkbench": "OpenSCAD", "ReverseEngineeringWorkbench": "Reverse Engineering"}.get(key, key.removesuffix("Workbench"))
+        if key not in ("NoneWorkbench", "TestWorkbench"):
+            out[name] = (key, str(getattr(bench, "MenuText", "") or name))
+    return out
+
+
+def window():
+    """The panels, the workbenches and the buttons that can be seen now."""
+    from PySide import QtWidgets
+
+    main, now = gui().getMainWindow(), gui().activeWorkbench().name()
+    buttons = {}
+    for b in main.findChildren(QtWidgets.QToolButton):
+        a = b.defaultAction()
+        if a is not None and a.objectName() and b.isVisible():
+            buttons.setdefault(a.objectName(), _on_screen(b))
+    benches = _workbenches()
+    return {
+        "at": _on_screen(main), "buttons": buttons, "workbenches": {name: shown for name, (_, shown) in benches.items()}, "workbench": next((n for n, (key, _) in benches.items() if key == now), now),
+        "docks": [{"name": name, "shown": d.windowTitle(), "seen": d.isVisible(), "at": _on_screen(d)} for name, d in _docks().items()],
+    }  # fmt: skip
+
+
+def about(name, workbench):
+    """What a command of a workbench that is not open is for: its commands are
+    known once its module is loaded. Nothing changes on the screen."""
+    import importlib
+    import re
+
+    tidy = lambda t: " ".join(re.sub(r"<[^>]+>", " ", t or "").replace("&", "").split())  # noqa: E731
+    module = {"Part Design": "PartDesignGui", "FEM": "FemGui"}.get(workbench, f"{workbench}Gui")
+    try:
+        importlib.import_module(module)
+    except ImportError:
+        return {}
+    for key in gui().listCommands():
+        command = gui().Command.get(key)
+        info = command.getInfo() if command else {}
+        if tidy(info.get("menuText")).rstrip("…. ") == name:
+            return {"tip": tidy(info.get("toolTip"))[:200], "keys": str(info.get("shortcut") or "")}
+    return {}
+
+
+def under():
+    """What the mouse is on: a button, an entry of an open menu, a tab, a panel."""
+    import re
+
+    from PySide import QtGui, QtWidgets
+
+    at = QtGui.QCursor.pos()
+    widget, told = QtWidgets.QApplication.widgetAt(at), {}
+    tidy = lambda t: " ".join(re.sub(r"<[^>]+>", " ", t or "").replace("&", "").split())  # noqa: E731
+    while widget is not None:
+        action = widget.actionAt(widget.mapFromGlobal(at)) if isinstance(widget, (QtWidgets.QMenu, QtWidgets.QMenuBar)) else widget.defaultAction() if isinstance(widget, QtWidgets.QToolButton) else None
+        if not told and action is not None and tidy(action.text()):
+            command = gui().Command.get(action.objectName()) if action.objectName() else None
+            info = command.getInfo() if command else {}
+            shown = tidy(action.text()).rstrip("…. ")
+            told = {"kind": "button", "name": tidy(info.get("menuText")).rstrip("…. ") or shown, "shown": shown, "tip": tidy(info.get("toolTip") or action.toolTip())[:200], "keys": action.shortcut().toString(), "menu": action.menu() is not None and isinstance(widget, QtWidgets.QMenuBar)}
+        elif not told and isinstance(widget, QtWidgets.QTabBar) and widget.tabAt(widget.mapFromGlobal(at)) >= 0:
+            name = tidy(widget.tabText(widget.tabAt(widget.mapFromGlobal(at))))
+            told = {"kind": "tab", "name": name, "shown": name}
+        elif not told and isinstance(widget, QtWidgets.QAbstractButton) and tidy(widget.text() or widget.toolTip()):
+            told = {"kind": "button", "name": tidy(widget.text() or widget.toolTip()), "shown": tidy(widget.text()), "tip": tidy(widget.toolTip())}
+        if isinstance(widget, QtWidgets.QDockWidget):
+            told["panel"] = next((n for n, d in _docks().items() if d is widget or d.objectName() == widget.objectName()), widget.windowTitle())
+            break
+        widget = widget.parentWidget()
+    return told
+
+
+def do_dock(op, new):
+    dock = _docks().get(op["name"])
+    if dock is None:
+        raise ValueError(f"there is no panel “{op['name']}”")
+    dock.setVisible(bool(op.get("show", True)))
+    if op.get("show", True):
+        dock.raise_()
+
+
+def do_workbench(op, new):
+    there = _workbenches().get(op["name"])
+    if there is None:
+        raise ValueError(f"there is no workbench “{op['name']}” here")
+    gui().activateWorkbench(there[0])
 
 
 def do_command(op, new):
@@ -1615,8 +1729,8 @@ def do_press(op, new):
         raise ValueError("no panel with OK is open")
 
 
-DO = {f.__name__[3:]: f for f in (do_pad, do_pocket, do_step, do_unstep, do_hide, do_pick, do_sketch, do_edit, do_draw, do_slot, do_command, do_press, do_add, do_hole, do_build, do_drill, do_fill, do_sink, do_round, do_hollow, do_set, do_delete, do_copy, do_join, do_cut, do_slice, do_mirror, do_lay, do_lid, do_words, do_show, do_select, do_view, do_new, do_save, do_export, do_picture)}
-_ONLY_LOOKS = {"view", "select", "save", "export", "picture", "new", "pick", "press", "edit", "command"}
+DO = {f.__name__[3:]: f for f in (do_dock, do_workbench, do_pad, do_pocket, do_step, do_unstep, do_hide, do_pick, do_sketch, do_edit, do_draw, do_slot, do_command, do_press, do_add, do_hole, do_build, do_drill, do_fill, do_sink, do_round, do_hollow, do_set, do_delete, do_copy, do_join, do_cut, do_slice, do_mirror, do_lay, do_lid, do_words, do_show, do_select, do_view, do_new, do_save, do_export, do_picture)}
+_ONLY_LOOKS = {"view", "select", "save", "export", "picture", "new", "pick", "press", "edit", "command", "dock", "workbench"}
 
 
 # -------------------------------------------------------------------- asking
@@ -1699,6 +1813,12 @@ def answer(asked):
         return look()
     if what == "commands":
         return commands()
+    if what == "window":
+        return window()
+    if what == "under":
+        return under()
+    if what == "about":
+        return about(str(asked["name"]), str(asked["workbench"]))
     if what == "do":
         return do(asked["ops"][:MOST], str(asked.get("title") or ""))
     if what == "undo":

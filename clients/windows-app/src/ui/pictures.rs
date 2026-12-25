@@ -477,3 +477,7 @@ fn numbers_and_the_grid_can_be_read_on_any_page() {
         canvas.keep(name, &shapes);
     }
 }
+
+/// Sixty pictures a second of the real window, for the video (video/).
+#[path = "film.rs"]
+mod film;

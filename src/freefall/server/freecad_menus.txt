@@ -1,0 +1,957 @@
+# Every command in FreeCAD 1.1's menus, by workbench, read from the program itself (13 workbenches).
+# The first list is there in all of them. For uimap.py: “where is …” also finds what is in another workbench.
+== All
+Edit > Align To
+Edit > Box Element Selection
+Edit > Box Selection
+Edit > Copy
+Edit > Cut
+Edit > Delete
+Edit > Edit Mode > Color
+Edit > Edit Mode > Cutting
+Edit > Edit Mode > Default
+Edit > Edit Mode > Transform
+Edit > Paste
+Edit > Placement
+Edit > Preferences
+Edit > Properties
+Edit > Recompute
+Edit > Redo
+Edit > Select All
+Edit > Send to Python Console
+Edit > Toggle Edit Mode
+Edit > Transform
+Edit > Undo
+File > Close
+File > Close All
+File > Document Information
+File > Exit
+File > Export
+File > Export PDF
+File > Import
+File > Merge Document
+File > New Document
+File > Open
+File > Open Recent > Clear Recent Files
+File > Print
+File > Print Preview
+File > Revert
+File > Save
+File > Save All
+File > Save As
+File > Save Copy
+Help > About FreeCAD
+Help > Developers Handbook
+Help > Donate to FreeCAD
+Help > FreeCAD Forum
+Help > FreeCAD Website
+Help > Python Modules Documentation
+Help > Report an Issue
+Help > Restart in Safe Mode
+Help > Start Page
+Help > User Documentation
+Help > What's This?
+Macro > Attach to Remote Debugger
+Macro > Debug Macro
+Macro > Execute Macro
+Macro > Macros
+Macro > Record Macro
+Macro > Step Into
+Macro > Step Over
+Macro > Stop Debugging
+Macro > Toggle Breakpoint
+Tools > Addon Manager
+Tools > Clarify Selection
+Tools > Customize
+Tools > Dependency Graph
+Tools > Document Utility
+Tools > Edit Parameters
+Tools > Export Dependency Graph
+Tools > Load Image
+Tools > Measure
+Tools > Save Image
+Tools > Scene Inspector
+Tools > Text Document
+Tools > Units Converter
+Tools > View Turntable
+View > Appearance
+View > Bounding Box
+View > Clipping View
+View > Document Window > Docked
+View > Document Window > Fullscreen
+View > Document Window > Undocked
+View > Draw Style > 1 As is
+View > Draw Style > 2 Points
+View > Draw Style > 3 Wireframe
+View > Draw Style > 4 Hidden line
+View > Draw Style > 5 No shading
+View > Draw Style > 6 Shaded
+View > Draw Style > 7 Flat lines
+View > Freeze Display > Clear Views
+View > Freeze Display > Freeze View
+View > Freeze Display > Load Views
+View > Freeze Display > Save Views
+View > Fullscreen
+View > Link Navigation > Go to Deepest Linked Object
+View > Link Navigation > Go to Linked Object
+View > Link Navigation > Select All Links
+View > Material
+View > New 3D View
+View > Orthographic View
+View > Overlay Docked Panel > Bypass Mouse Events in Overlay Panels
+View > Overlay Docked Panel > Toggle Bottom
+View > Overlay Docked Panel > Toggle Left
+View > Overlay Docked Panel > Toggle Overlay
+View > Overlay Docked Panel > Toggle Overlay for All Panels
+View > Overlay Docked Panel > Toggle Right
+View > Overlay Docked Panel > Toggle Top
+View > Overlay Docked Panel > Toggle Transparent Mode
+View > Overlay Docked Panel > Toggle Transparent Panels
+View > Perspective View
+View > Random Color
+View > Standard Views > 1 Front
+View > Standard Views > 2 Top
+View > Standard Views > 3 Right
+View > Standard Views > 4 Rear
+View > Standard Views > 5 Bottom
+View > Standard Views > 6 Left
+View > Standard Views > Align to Selection
+View > Standard Views > Axonometric > Dimetric
+View > Standard Views > Axonometric > Isometric
+View > Standard Views > Axonometric > Trimetric
+View > Standard Views > Fit All
+View > Standard Views > Fit Selection
+View > Standard Views > Home
+View > Standard Views > Recall Working View
+View > Standard Views > Rotate Left
+View > Standard Views > Rotates Right
+View > Standard Views > Store Working View
+View > Status Bar
+View > Stereo > Issue Camera Position
+View > Stereo > Stereo Interleaved Columns
+View > Stereo > Stereo Interleaved Rows
+View > Stereo > Stereo Off
+View > Stereo > Stereo Quad Buffer
+View > Stereo > Stereo Red/Cyan
+View > Texture Mapping
+View > Toggle Axis Cross
+View > Toggle Navigation/Edit Mode
+View > Toggle Transparency
+View > Tree View Actions > 1 Sync View
+View > Tree View Actions > 2 Sync Selection
+View > Tree View Actions > 3 Sync Placement
+View > Tree View Actions > 4 Preselection
+View > Tree View Actions > 5 Record Selection
+View > Tree View Actions > Collapse/Expand
+View > Tree View Actions > Go to Selection
+View > Tree View Actions > Initiate Dragging
+View > Tree View Actions > Multi Document
+View > Tree View Actions > Selection Back
+View > Tree View Actions > Selection Forward
+View > Tree View Actions > Single Document
+View > Visibility > Hide All Objects
+View > Visibility > Hide Selection
+View > Visibility > Select Visible Objects
+View > Visibility > Show All Objects
+View > Visibility > Show Selection
+View > Visibility > Toggle All Objects
+View > Visibility > Toggle Selectability
+View > Visibility > Toggle Visibility
+View > Workbench > Assembly
+View > Workbench > BIM
+View > Workbench > CAM
+View > Workbench > Draft
+View > Workbench > FEM
+View > Workbench > Material
+View > Workbench > Mesh
+View > Workbench > Part
+View > Workbench > Part Design
+View > Workbench > Points
+View > Workbench > Reverse Engineering
+View > Workbench > Sketcher
+View > Workbench > Spreadsheet
+View > Workbench > Surface
+View > Workbench > TechDraw
+View > Zoom > Box Zoom
+View > Zoom > Zoom In
+View > Zoom > Zoom Out
+Windows > Activates this window
+Windows > Cascade
+Windows > Choose Open Window
+Windows > Next
+Windows > Previous
+Windows > Tile
+== Part Design
+Edit > Duplicate Object
+Part Design > Additive Features > Additive Helix
+Part Design > Additive Features > Additive Loft
+Part Design > Additive Features > Additive Pipe
+Part Design > Additive Features > Pad
+Part Design > Additive Features > Revolve
+Part Design > Additive Primitive > Additive Box
+Part Design > Additive Primitive > Additive Cone
+Part Design > Additive Primitive > Additive Cylinder
+Part Design > Additive Primitive > Additive Ellipsoid
+Part Design > Additive Primitive > Additive Prism
+Part Design > Additive Primitive > Additive Sphere
+Part Design > Additive Primitive > Additive Torus
+Part Design > Additive Primitive > Additive Wedge
+Part Design > Boolean Operation
+Part Design > Check Geometry
+Part Design > Clone
+Part Design > Dress-Up Features > Chamfer
+Part Design > Dress-Up Features > Draft
+Part Design > Dress-Up Features > Fillet
+Part Design > Dress-Up Features > Thickness
+Part Design > Inspect Appearance
+Part Design > Inspect Material
+Part Design > Involute Gear
+Part Design > New Body
+Part Design > Shaft Design Wizard
+Part Design > Shape Binder
+Part Design > Sprocket
+Part Design > Sub-Shape Binder
+Part Design > Subtractive Features > Groove
+Part Design > Subtractive Features > Hole
+Part Design > Subtractive Features > Pocket
+Part Design > Subtractive Features > Subtractive Helix
+Part Design > Subtractive Features > Subtractive Loft
+Part Design > Subtractive Features > Subtractive Pipe
+Part Design > Subtractive Primitive > Subtractive Box
+Part Design > Subtractive Primitive > Subtractive Cone
+Part Design > Subtractive Primitive > Subtractive Cylinder
+Part Design > Subtractive Primitive > Subtractive Ellipsoid
+Part Design > Subtractive Primitive > Subtractive Prism
+Part Design > Subtractive Primitive > Subtractive Sphere
+Part Design > Subtractive Primitive > Subtractive Torus
+Part Design > Subtractive Primitive > Subtractive Wedge
+Part Design > Transformation Features > Linear Pattern
+Part Design > Transformation Features > Mirror
+Part Design > Transformation Features > Multi-Transform
+Part Design > Transformation Features > Polar Pattern
+Sketch > Attach Sketch
+Sketch > Edit Sketch
+Sketch > Merge Sketches
+Sketch > Mirror Sketch
+Sketch > New Sketch
+Sketch > Reorient Sketch
+Sketch > Validate Sketch
+View > Appearance per Face
+== Sketcher
+Edit > Duplicate Selection
+Sketch > Align View to Sketch
+Sketch > Attach Sketch
+Sketch > B-Spline Tools > Decrease B-Spline Degree
+Sketch > B-Spline Tools > Decrease Knot Multiplicity
+Sketch > B-Spline Tools > Geometry to B-Spline
+Sketch > B-Spline Tools > Increase B-Spline Degree
+Sketch > B-Spline Tools > Increase Knot Multiplicity
+Sketch > B-Spline Tools > Insert Knot
+Sketch > B-Spline Tools > Join Curves
+Sketch > Constraints > Angle Dimension
+Sketch > Constraints > Block Constraint
+Sketch > Constraints > Coincident Constraint
+Sketch > Constraints > Diameter Dimension
+Sketch > Constraints > Dimension
+Sketch > Constraints > Distance Dimension
+Sketch > Constraints > Equal Constraint
+Sketch > Constraints > Horizontal Constraint
+Sketch > Constraints > Horizontal Dimension
+Sketch > Constraints > Horizontal/Vertical Constraint
+Sketch > Constraints > Lock Position
+Sketch > Constraints > Parallel Constraint
+Sketch > Constraints > Perpendicular Constraint
+Sketch > Constraints > Radius Dimension
+Sketch > Constraints > Radius/Diameter Dimension
+Sketch > Constraints > Refraction Constraint
+Sketch > Constraints > Symmetric Constraint
+Sketch > Constraints > Tangent/Collinear Constraint
+Sketch > Constraints > Toggle Constraints
+Sketch > Constraints > Toggle Driving/Reference Constraints
+Sketch > Constraints > Vertical Constraint
+Sketch > Constraints > Vertical Dimension
+Sketch > Edit Sketch
+Sketch > Geometries > Arc From 3 Points
+Sketch > Geometries > Arc From Center
+Sketch > Geometries > Arc Slot
+Sketch > Geometries > B-Spline
+Sketch > Geometries > B-Spline From Knots
+Sketch > Geometries > Centered Rectangle
+Sketch > Geometries > Circle From 3 Points
+Sketch > Geometries > Circle From Center
+Sketch > Geometries > Ellipse From 3 Points
+Sketch > Geometries > Ellipse From Center
+Sketch > Geometries > Elliptical Arc
+Sketch > Geometries > Heptagon
+Sketch > Geometries > Hexagon
+Sketch > Geometries > Hyperbolic Arc
+Sketch > Geometries > Line
+Sketch > Geometries > Octagon
+Sketch > Geometries > Parabolic Arc
+Sketch > Geometries > Pentagon
+Sketch > Geometries > Periodic B-Spline
+Sketch > Geometries > Periodic B-Spline From Knots
+Sketch > Geometries > Point
+Sketch > Geometries > Polygon
+Sketch > Geometries > Polyline
+Sketch > Geometries > Rectangle
+Sketch > Geometries > Rounded Rectangle
+Sketch > Geometries > Slot
+Sketch > Geometries > Square
+Sketch > Geometries > Toggle Construction Geometry
+Sketch > Geometries > Triangle
+Sketch > Leave Sketch
+Sketch > Merge Sketches
+Sketch > Mirror Sketch
+Sketch > New Sketch
+Sketch > Reorient Sketch
+Sketch > Sketcher Tools > Carbon Copy
+Sketch > Sketcher Tools > Chamfer
+Sketch > Sketcher Tools > Copy Elements
+Sketch > Sketcher Tools > Cut Elements
+Sketch > Sketcher Tools > Delete All Constraints
+Sketch > Sketcher Tools > Delete All Geometry
+Sketch > Sketcher Tools > Extend Edge
+Sketch > Sketcher Tools > External Intersection
+Sketch > Sketcher Tools > External Projection
+Sketch > Sketcher Tools > Fillet
+Sketch > Sketcher Tools > Mirror
+Sketch > Sketcher Tools > Move / Array Transform
+Sketch > Sketcher Tools > Offset
+Sketch > Sketcher Tools > Paste Elements
+Sketch > Sketcher Tools > Remove Axes Alignment
+Sketch > Sketcher Tools > Rotate / Polar Transform
+Sketch > Sketcher Tools > Scale
+Sketch > Sketcher Tools > Select Horizontal Axis
+Sketch > Sketcher Tools > Select Origin
+Sketch > Sketcher Tools > Select Vertical Axis
+Sketch > Sketcher Tools > Split Edge
+Sketch > Sketcher Tools > Trim Edge
+Sketch > Stop Operation
+Sketch > Toggle Section View
+Sketch > Validate Sketch
+Sketch > Visual Helpers > Select Associated Constraints
+Sketch > Visual Helpers > Select Associated Geometry
+Sketch > Visual Helpers > Select Conflicting Constraints
+Sketch > Visual Helpers > Select Redundant Constraints
+Sketch > Visual Helpers > Select Under-Constrained Elements
+Sketch > Visual Helpers > Switch Virtual Space
+Sketch > Visual Helpers > Toggle B-Spline Information Layer > Toggle B-Spline Control Point Weight
+Sketch > Visual Helpers > Toggle B-Spline Information Layer > Toggle B-Spline Control Polygon
+Sketch > Visual Helpers > Toggle B-Spline Information Layer > Toggle B-Spline Curvature Comb
+Sketch > Visual Helpers > Toggle B-Spline Information Layer > Toggle B-Spline Degree
+Sketch > Visual Helpers > Toggle B-Spline Information Layer > Toggle B-Spline Knot Multiplicity
+Sketch > Visual Helpers > Toggle Circular Helper for Arcs
+Sketch > Visual Helpers > Toggle Internal Geometry
+== Part
+Edit > Duplicate Selection
+Part > 2D Offset
+Part > 3D Offset
+Part > Attachment
+Part > Boolean > Boolean Operation
+Part > Boolean > Cut
+Part > Boolean > Intersection
+Part > Boolean > Union
+Part > Box Selection
+Part > Chamfer
+Part > Check Geometry
+Part > Compound > Compound
+Part > Compound > Compound Filter
+Part > Compound > Explode Compound
+Part > Compound > Set Tolerance
+Part > Convert to Solid
+Part > Copy > Refine Shape
+Part > Copy > Shape Element Copy
+Part > Copy > Simple Copy
+Part > Copy > Transformed Copy
+Part > Cross-Sections
+Part > Defeaturing
+Part > Extrude
+Part > Face From Wires
+Part > Fillet
+Part > Inspect Appearance
+Part > Inspect Material
+Part > Join > Connect Shapes
+Part > Join > Cutout Shape
+Part > Join > Embed Shapes
+Part > Loft
+Part > Mirror
+Part > New Sketch
+Part > Persistent Section Cut
+Part > Points From Shape
+Part > Primitive
+Part > Primitives > Cone
+Part > Primitives > Cube
+Part > Primitives > Cylinder
+Part > Primitives > Sphere
+Part > Primitives > Torus
+Part > Primitives > Tube
+Part > Project on Surface
+Part > Reverse Shapes
+Part > Revolve
+Part > Ruled Surface
+Part > Scale
+Part > Section
+Part > Shape Builder
+Part > Shape From Mesh
+Part > Split > Boolean Fragments
+Part > Split > Boolean XOR
+Part > Split > Slice Apart
+Part > Split > Slice to Compound
+Part > Sweep
+Part > Thickness
+View > Appearance per Face
+== Draft
+Annotation > Annotation Styles
+Annotation > Dimension
+Annotation > Label
+Annotation > Text
+Drafting > Arc Tools > Arc
+Drafting > Arc Tools > Arc From 3 Points
+Drafting > B-Spline
+Drafting > Bézier Tools > Bézier Curve
+Drafting > Bézier Tools > Cubic Bézier Curve
+Drafting > Circle
+Drafting > Ellipse
+Drafting > Facebinder
+Drafting > Fillet
+Drafting > Hatch
+Drafting > Line
+Drafting > Point
+Drafting > Polygon
+Drafting > Polyline
+Drafting > Rectangle
+Drafting > Shape From Text
+Edit > Duplicate Selection
+Modification > Array Tools > Array
+Modification > Array Tools > Circular Array
+Modification > Array Tools > Path Array
+Modification > Array Tools > Path Link Array
+Modification > Array Tools > Point Array
+Modification > Array Tools > Point Link Array
+Modification > Array Tools > Polar Array
+Modification > Array Tools > Twisted Path Array
+Modification > Array Tools > Twisted Path Link Array
+Modification > Clone
+Modification > Convert Wire/B-Spline
+Modification > Downgrade
+Modification > Draft to Sketch
+Modification > Edit
+Modification > Flip Dimension
+Modification > Highlight Subelements
+Modification > Join
+Modification > Mirror
+Modification > Move
+Modification > Offset
+Modification > Rotate
+Modification > Scale
+Modification > Set Slope
+Modification > Shape 2D View
+Modification > Split
+Modification > Stretch
+Modification > Trimex
+Modification > Upgrade
+Utilities > Add to Construction Group
+Utilities > Add to Group
+Utilities > Add to Layer
+Utilities > Apply Current Style
+Utilities > Heal
+Utilities > Manage Layers
+Utilities > New Layer
+Utilities > New Named Group
+Utilities > Select Group
+Utilities > Set Style
+Utilities > Show Snap Toolbar
+Utilities > Toggle Construction Mode
+Utilities > Toggle Grid
+Utilities > Toggle Wireframe
+Utilities > Working Plane
+Utilities > Working Plane Proxy
+== Assembly
+Assembly > Angle Joint
+Assembly > Ball Joint
+Assembly > Bill of Materials
+Assembly > Cylindrical Joint
+Assembly > Distance Joint
+Assembly > Exploded View
+Assembly > Export ASMT File
+Assembly > Fixed Joint
+Assembly > Gears/Belt Joint > Belt Joint
+Assembly > Gears/Belt Joint > Gears Joint
+Assembly > Insert Component > Component
+Assembly > Insert Component > New Part
+Assembly > New Assembly
+Assembly > Parallel Joint
+Assembly > Perpendicular Joint
+Assembly > Rack and Pinion Joint
+Assembly > Revolute Joint
+Assembly > Screw Joint
+Assembly > Simulation
+Assembly > Slider Joint
+Assembly > Solve Assembly
+Assembly > Toggle Grounded
+Edit > Duplicate Selection
+== TechDraw
+Edit > Duplicate Selection
+TechDraw > Add Lines > Centerline Between 2 Faces
+TechDraw > Add Lines > Centerline Between 2 Lines
+TechDraw > Add Lines > Centerline Between 2 Points
+TechDraw > Add Lines > Cosmetic Line Through 2 Points
+TechDraw > Add Lines > Edit Line Appearance
+TechDraw > Add Lines > Leader Line
+TechDraw > Add Lines > Toggle Edge Visibility
+TechDraw > Add Vertices > Cosmetic Vertex
+TechDraw > Add Vertices > Midpoint Vertices
+TechDraw > Add Vertices > Quadrant Vertices
+TechDraw > Aligning > Align Vertices/Edge Horizontally
+TechDraw > Aligning > Align Vertices/Edge Vertically
+TechDraw > Annotations > Axonometric Length Dimension
+TechDraw > Annotations > Balloon Annotation
+TechDraw > Annotations > Rich Text Annotation
+TechDraw > Annotations > Text Annotation
+TechDraw > Attributes/Modifications > Align Chain Dimensions Horizontally
+TechDraw > Attributes/Modifications > Align Chain Dimensions Vertically
+TechDraw > Attributes/Modifications > Align Oblique Chain Dimensions
+TechDraw > Attributes/Modifications > Arc Length Annotation
+TechDraw > Attributes/Modifications > Area Annotation
+TechDraw > Attributes/Modifications > Cascade Horizontal Dimensions
+TechDraw > Attributes/Modifications > Cascade Oblique Dimensions
+TechDraw > Attributes/Modifications > Cascade Vertical Dimensions
+TechDraw > Attributes/Modifications > Change Line Attributes
+TechDraw > Attributes/Modifications > Customize Format Label
+TechDraw > Attributes/Modifications > Extend Line
+TechDraw > Attributes/Modifications > Position Section View
+TechDraw > Attributes/Modifications > Select Line Attributes, Cascade Spacing and Delta Distance
+TechDraw > Attributes/Modifications > Shorten Line
+TechDraw > Attributes/Modifications > Toggle View Lock
+TechDraw > Centerlines/Threading > Bolt Circle Centerlines
+TechDraw > Centerlines/Threading > Circle Centerlines
+TechDraw > Centerlines/Threading > Cosmetic 1 Point Circle
+TechDraw > Centerlines/Threading > Cosmetic 2 Point Circle
+TechDraw > Centerlines/Threading > Cosmetic 3 Point Circle
+TechDraw > Centerlines/Threading > Cosmetic Arc
+TechDraw > Centerlines/Threading > Cosmetic Intersection Vertices
+TechDraw > Centerlines/Threading > Cosmetic Parallel Line
+TechDraw > Centerlines/Threading > Cosmetic Perpendicular Line
+TechDraw > Centerlines/Threading > Cosmetic Thread Bolt Bottom View
+TechDraw > Centerlines/Threading > Cosmetic Thread Bolt Side View
+TechDraw > Centerlines/Threading > Cosmetic Thread Hole Bottom View
+TechDraw > Centerlines/Threading > Cosmetic Thread Hole Side View
+TechDraw > Centerlines/Threading > Offset Vertex
+TechDraw > Dimensions > Angle Dimension
+TechDraw > Dimensions > Angle Dimension From 3 Points
+TechDraw > Dimensions > Area Annotation
+TechDraw > Dimensions > Diameter Dimension
+TechDraw > Dimensions > Dimension
+TechDraw > Dimensions > Horizontal Extent Dimension
+TechDraw > Dimensions > Horizontal Length Dimension
+TechDraw > Dimensions > Length Dimension
+TechDraw > Dimensions > Radius Dimension
+TechDraw > Dimensions > Repair Dimension References
+TechDraw > Dimensions > Vertical Extent Dimension
+TechDraw > Dimensions > Vertical Length Dimension
+TechDraw > Format/Organize Dimensions > Arc Length Dimension
+TechDraw > Format/Organize Dimensions > Decrease Decimal Places
+TechDraw > Format/Organize Dimensions > Horizontal Chain Dimension
+TechDraw > Format/Organize Dimensions > Horizontal Chamfer Dimension
+TechDraw > Format/Organize Dimensions > Horizontal Coordinate Dimension
+TechDraw > Format/Organize Dimensions > Increase Decimal Places
+TechDraw > Format/Organize Dimensions > Insert 'n×' Prefix
+TechDraw > Format/Organize Dimensions > Insert '⌀' Prefix
+TechDraw > Format/Organize Dimensions > Insert '□' Prefix
+TechDraw > Format/Organize Dimensions > Oblique Chain Dimension
+TechDraw > Format/Organize Dimensions > Oblique Coordinate Dimension
+TechDraw > Format/Organize Dimensions > Remove Prefix
+TechDraw > Format/Organize Dimensions > Vertical Chain Dimension
+TechDraw > Format/Organize Dimensions > Vertical Chamfer Dimension
+TechDraw > Format/Organize Dimensions > Vertical Coordinate Dimension
+TechDraw > Hatching > Geometric Hatch
+TechDraw > Hatching > Image Hatch
+TechDraw > Page > Export Page as DXF
+TechDraw > Page > Export Page as SVG
+TechDraw > Page > New Page
+TechDraw > Page > New Page From Template
+TechDraw > Page > Print All Pages
+TechDraw > Page > Redraw Page
+TechDraw > Page > Update Template Fields
+TechDraw > Remove Cosmetic Object
+TechDraw > Stacking > Stack Bottom
+TechDraw > Stacking > Stack Down
+TechDraw > Stacking > Stack Top
+TechDraw > Stacking > Stack Up
+TechDraw > Symbols > Hole/Shaft Fit
+TechDraw > Symbols > Surface Finish Symbol
+TechDraw > Symbols > Weld Symbol
+TechDraw > TechDraw Views > Bitmap Image
+TechDraw > TechDraw Views > Broken View
+TechDraw > TechDraw Views > Clip Group
+TechDraw > TechDraw Views > Complex Section View
+TechDraw > TechDraw Views > Detail View
+TechDraw > TechDraw Views > Insert SVG
+TechDraw > TechDraw Views > New View
+TechDraw > TechDraw Views > Project Shape
+TechDraw > TechDraw Views > Projection Group
+TechDraw > TechDraw Views > Section View
+TechDraw > TechDraw Views > Share View
+TechDraw > TechDraw Views > Toggle View Frames
+TechDraw > Views From Other Workbenches > Active View
+TechDraw > Views From Other Workbenches > BIM View
+TechDraw > Views From Other Workbenches > Draft View
+TechDraw > Views From Other Workbenches > Spreadsheet View
+== Spreadsheet
+Edit > Duplicate Selection
+Spreadsheet > Alignment > Align Bottom
+Spreadsheet > Alignment > Align Horizontal Center
+Spreadsheet > Alignment > Align Left
+Spreadsheet > Alignment > Align Right
+Spreadsheet > Alignment > Align Top
+Spreadsheet > Alignment > Align Vertical Center
+Spreadsheet > Export Spreadsheet
+Spreadsheet > Import Spreadsheet
+Spreadsheet > Merge Cells
+Spreadsheet > New Spreadsheet
+Spreadsheet > Split Cell
+Spreadsheet > Styles > Bold Text
+Spreadsheet > Styles > Italic Text
+Spreadsheet > Styles > Underline Text
+== Mesh
+Edit > Duplicate Selection
+Meshes > Add Triangle
+Meshes > Analyze > Bounding Box Info
+Meshes > Analyze > Curvature Info
+Meshes > Analyze > Evaluate Solid
+Meshes > Analyze > Evaluate and Repair
+Meshes > Analyze > Face Info
+Meshes > Boolean > Difference
+Meshes > Boolean > Intersection
+Meshes > Boolean > Union
+Meshes > Close Hole
+Meshes > Curvature Plot
+Meshes > Cutting > Cross-Sections
+Meshes > Cutting > Cut
+Meshes > Cutting > Section From Plane
+Meshes > Cutting > Trim
+Meshes > Cutting > Trim With Plane
+Meshes > Decimate
+Meshes > Export Mesh
+Meshes > Fill Holes
+Meshes > Flip Normals
+Meshes > Harmonize Normals
+Meshes > Import Mesh
+Meshes > Merge
+Meshes > Mesh From Shape
+Meshes > Refinement
+Meshes > Regular Solid
+Meshes > Remove Components
+Meshes > Remove Components Manually
+Meshes > Scale
+Meshes > Segmentation
+Meshes > Segmentation From Best-Fit Surfaces
+Meshes > Smooth
+Meshes > Split by Components
+Meshes > Unwrap Face
+Meshes > Unwrap Mesh
+== FEM
+Edit > Duplicate Selection
+Mesh > Erase Elements
+Mesh > FEM Mesh to Mesh
+Mesh > Mesh Boundary Layer
+Mesh > Mesh From Shape by Gmsh
+Mesh > Mesh From Shape by Netgen
+Mesh > Mesh Group
+Mesh > Mesh Refinement
+Model > Electromagnetic Boundary Conditions > Current Density Boundary Condition
+Model > Electromagnetic Boundary Conditions > Electric Charge Density
+Model > Electromagnetic Boundary Conditions > Electrostatic Potential Boundary Condition
+Model > Electromagnetic Boundary Conditions > Magnetization Boundary Condition
+Model > Element Geometry > Beam Cross Section
+Model > Element Geometry > Beam Rotation
+Model > Element Geometry > Fluid Section for 1D Flow
+Model > Element Geometry > Shell Plate Thickness
+Model > Fluid Boundary Conditions > Flow Velocity Boundary Condition
+Model > Fluid Boundary Conditions > Initial Flow Velocity Condition
+Model > Fluid Boundary Conditions > Initial Pressure Condition
+Model > Geometrical Analysis Features > Local Coordinate System
+Model > Geometrical Analysis Features > Plane Multi-Point Constraint
+Model > Geometrical Analysis Features > Section Print Feature
+Model > Materials > Fluid Material
+Model > Materials > Material Editor
+Model > Materials > Non-Linear Mechanical Material
+Model > Materials > Reinforced Material (Concrete)
+Model > Materials > Solid Material
+Model > Mechanical Boundary Conditions and Loads > Centrifugal Load
+Model > Mechanical Boundary Conditions and Loads > Contact Constraint
+Model > Mechanical Boundary Conditions and Loads > Displacement Boundary Condition
+Model > Mechanical Boundary Conditions and Loads > Fixed Boundary Condition
+Model > Mechanical Boundary Conditions and Loads > Force Load
+Model > Mechanical Boundary Conditions and Loads > Gravity Load
+Model > Mechanical Boundary Conditions and Loads > Pressure Load
+Model > Mechanical Boundary Conditions and Loads > Rigid Body Constraint
+Model > Mechanical Boundary Conditions and Loads > Spring Boundary Condition
+Model > Mechanical Boundary Conditions and Loads > Tie Constraint
+Model > New Analysis
+Model > Overwrite Constants > Constant Vacuum Permittivity
+Model > Thermal Boundary Conditions and Loads > Body Heat Source
+Model > Thermal Boundary Conditions and Loads > Heat Flux Load
+Model > Thermal Boundary Conditions and Loads > Initial Temperature
+Model > Thermal Boundary Conditions and Loads > Temperature Boundary Condition
+Results > Apply Changes to Pipeline
+Results > Calculator Filter
+Results > Contours Filter
+Results > Data Visualizations > Create Histogram
+Results > Data Visualizations > Create Lineplot
+Results > Data Visualizations > Create Table
+Results > Data at Point Clip Filter
+Results > Filter Functions > Box
+Results > Filter Functions > Cylinder
+Results > Filter Functions > Plane
+Results > Filter Functions > Sphere
+Results > Function Cut Filter
+Results > Glyph Filter
+Results > Line Clip Filter
+Results > Pipeline Branch
+Results > Post Pipeline From Result
+Results > Purge Results
+Results > Region Clip Filter
+Results > Scalar Clip Filter
+Results > Show Result
+Results > Stress Linearization Plot
+Results > Warp Filter
+Solve > Electromagnetic Equations > Electricforce Equation
+Solve > Electromagnetic Equations > Electrostatic Equation
+Solve > Electromagnetic Equations > Magnetodynamic 2D Equation
+Solve > Electromagnetic Equations > Magnetodynamic Equation
+Solve > Electromagnetic Equations > Static Current Equation
+Solve > Flow Equation
+Solve > Flux Equation
+Solve > Heat Equation
+Solve > Mechanical Equations > Deformation Equation
+Solve > Mechanical Equations > Elasticity Equation
+Solve > Run Solver
+Solve > Solver CalculiX
+Solve > Solver Elmer
+Solve > Solver Job Control
+Solve > Solver Mystran
+Solve > Solver Z88
+Utilities > Clipping Plane on Face
+Utilities > FEM Examples
+Utilities > Remove All Clipping Planes
+== CAM
+CAM > 3D Pocket
+CAM > Adaptive
+CAM > Add toolbit
+CAM > CAM Simulator
+CAM > Deburr
+CAM > Drilling
+CAM > Engrave
+CAM > Export Template
+CAM > Face
+CAM > Finish Selecting Loop
+CAM > Helix
+CAM > Inspect Toolpath
+CAM > Legacy CAM Simulator
+CAM > New Job
+CAM > Path Dressup > Array
+CAM > Path Dressup > Axis Map
+CAM > Path Dressup > Boundary
+CAM > Path Dressup > Dogbone
+CAM > Path Dressup > Drag Knife
+CAM > Path Dressup > Lead In/Out
+CAM > Path Dressup > Ramp Entry
+CAM > Path Dressup > Tag
+CAM > Path Dressup > Z Depth Correction
+CAM > Path Modification > Array
+CAM > Path Modification > Copy Operation
+CAM > Path Modification > Simple Copy
+CAM > Pocket Shape
+CAM > Post Process
+CAM > Profile
+CAM > Sanity Check
+CAM > Slot
+CAM > Supplemental Commands > Comment
+CAM > Supplemental Commands > Custom
+CAM > Supplemental Commands > Probe
+CAM > Supplemental Commands > Stop
+CAM > Toggle Operation
+CAM > Toolbit Library Manager
+CAM > Utils > Property Bag
+CAM > Vcarve
+Edit > Duplicate Selection
+== BIM
+2D Drafting > Arc
+2D Drafting > Arc From 3 Points
+2D Drafting > B-Spline
+2D Drafting > Bézier Curve
+2D Drafting > Circle
+2D Drafting > Cubic Bézier Curve
+2D Drafting > Ellipse
+2D Drafting > Fillet
+2D Drafting > Line
+2D Drafting > Point
+2D Drafting > Polygon
+2D Drafting > Polyline
+2D Drafting > Rectangle
+2D Drafting > Sketch
+3D/BIM > Beam
+3D/BIM > Building
+3D/BIM > Column
+3D/BIM > Connector
+3D/BIM > Curtain Wall
+3D/BIM > Custom Rebar
+3D/BIM > Door
+3D/BIM > Equipment
+3D/BIM > Fence
+3D/BIM > Frame
+3D/BIM > Generic 3D Tools > Box
+3D/BIM > Generic 3D Tools > Component
+3D/BIM > Generic 3D Tools > External Reference
+3D/BIM > Generic 3D Tools > Facebinder
+3D/BIM > Generic 3D Tools > Objects Library
+3D/BIM > Generic 3D Tools > Profile
+3D/BIM > Generic 3D Tools > Shape Builder
+3D/BIM > Level
+3D/BIM > Panel
+3D/BIM > Pipe
+3D/BIM > Roof
+3D/BIM > Site
+3D/BIM > Slab
+3D/BIM > Space
+3D/BIM > Stairs
+3D/BIM > Truss
+3D/BIM > Wall
+3D/BIM > Window
+Annotation > Aligned Dimension
+Annotation > Axis
+Annotation > Axis System
+Annotation > Create 2D Views > 2D Drawing
+Annotation > Create 2D Views > Section Cut
+Annotation > Create 2D Views > Section View
+Annotation > Grid
+Annotation > Hatch
+Annotation > Horizontal Dimension
+Annotation > Label
+Annotation > Leader
+Annotation > New Page
+Annotation > New View
+Annotation > Section Plane
+Annotation > Shape From Text
+Annotation > Text
+Annotation > Vertical Dimension
+Edit > Duplicate Selection
+Manage > Annotation Styles
+Manage > BIM Setup
+Manage > Manage Classification
+Manage > Manage Doors and Windows
+Manage > Manage IFC Elements
+Manage > Manage IFC Properties
+Manage > Manage IFC Quantities
+Manage > Manage Layers
+Manage > Material
+Manage > Preflight Checks
+Manage > Schedule
+Manage > Setup Project
+Manage > Views Manager
+Modify > 2D Offset
+Modify > Add Component
+Modify > Array
+Modify > Clone
+Modify > Copy
+Modify > Create Compound
+Modify > Create Simple Copy
+Modify > Cut With Plane
+Modify > Difference
+Modify > Downgrade
+Modify > Draft to Sketch
+Modify > Extrude
+Modify > Intersection
+Modify > Join
+Modify > Mirror
+Modify > Move
+Modify > Offset
+Modify > Path Array
+Modify > Point Array
+Modify > Polar Array
+Modify > Remove Component
+Modify > Rotate
+Modify > Scale
+Modify > Split
+Modify > Stretch
+Modify > Trimex
+Modify > Union
+Modify > Upgrade
+Snapping > Snap Angle
+Snapping > Snap Center
+Snapping > Snap Dimensions
+Snapping > Snap Endpoint
+Snapping > Snap Extension
+Snapping > Snap Grid
+Snapping > Snap Intersection
+Snapping > Snap Lock
+Snapping > Snap Midpoint
+Snapping > Snap Near
+Snapping > Snap Ortho
+Snapping > Snap Parallel
+Snapping > Snap Perpendicular
+Snapping > Snap Special
+Snapping > Snap Working Plane
+Snapping > Toggle Grid
+Snapping > Working Plane
+Snapping > Working Plane Front
+Snapping > Working Plane Side
+Snapping > Working Plane Top
+Utils > Add to Construction Group
+Utils > Check
+Utils > Close Holes
+Utils > Convert to IFC Project
+Utils > Glue
+Utils > IFC Diff
+Utils > IFC Expand
+Utils > IFC Explorer
+Utils > IFC Project
+Utils > IfcOpenShell Update
+Utils > Image Plane
+Utils > Merge Walls
+Utils > Mesh to Shape
+Utils > Move to Trash
+Utils > New IFC Spreadsheet
+Utils > Nudge > Nudge Down
+Utils > Nudge > Nudge Extend
+Utils > Nudge > Nudge Left
+Utils > Nudge > Nudge Right
+Utils > Nudge > Nudge Rotate Left
+Utils > Nudge > Nudge Rotate Right
+Utils > Nudge > Nudge Shrink
+Utils > Nudge > Nudge Switch
+Utils > Nudge > Nudge Up
+Utils > Panel Tools > Nest
+Utils > Panel Tools > Panel
+Utils > Panel Tools > Panel Cut
+Utils > Panel Tools > Panel Sheet
+Utils > Re-Extrude
+Utils > Remove Shape From BIM
+Utils > Rewire
+Utils > Select Group
+Utils > Select Non-Manifold Meshes
+Utils > Set Slope
+Utils > Split Mesh
+Utils > Structure Tools > Multiple Structures
+Utils > Structure Tools > Structural System
+Utils > Structure Tools > Structure
+Utils > Survey
+Utils > Toggle Bottom Panels
+Utils > Toggle IFC B-Rep Flag
+Utils > Toggle Subcomponents
+Utils > Unclone
+Utils > Working Plane Proxy
+Utils > Working Plane View
+== Surface
+Edit > Duplicate Selection
+Surface > Blend Curve
+Surface > Curve on Mesh
+Surface > Extend Face
+Surface > Fill Boundary Curves
+Surface > Filling
+Surface > Sections
+== Material
+Edit > Duplicate Selection
+Material > Edit

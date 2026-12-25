@@ -38,19 +38,21 @@ You can install all three; they help each other.
 
 ## How closely it looks
 
-Apollo starts with **Full detail**: the model gets every pixel of your screen. It can then read small text, but a look takes longest. Under **Settings → Brain → More options**:
+Most requests need no look at all: Windows tells Apollo the names of the buttons and the text on the screen, and half of our test requests were done within 0.4 s. This setting is for the rest, when the model has to look at a whole screen.
 
-| | Longest side | A look, measured¹ | |
+Apollo starts with **Full detail**: the model gets every pixel. It can then read small text, but a look takes longest. Under **Settings → Brain → More options**:
+
+| | Longest side | A look¹ | |
 |---|---|---|---|
-| **Full detail** | your screen's own | about 8 s | Reads the smallest text |
-| **Balanced** | 1024 pixels | about 3 s | Small text gets harder to read |
-| **Fastest** | 768 pixels | less | Misses small text and small buttons |
+| **Full detail** | your screen's own | the slowest | Reads the smallest text |
+| **Balanced** | 1024 pixels | quicker | Small text gets harder to read |
+| **Fastest** | 768 pixels | the quickest | Misses small text and small buttons |
 
-<sub>¹ Full HD screen, Qwen 3.5 9B, GTX 1080 Ti.</sub>
+<sub>¹ One look at a whole screen. How long it takes depends on your graphics card. Looking for an icon without a name uses a small picture and takes about 3.5 s at every setting (Qwen 3.5 9B, GTX 1080 Ti).</sub>
 
 <img src="images/app-detail.png" width="640" alt="The choice between Full detail, Balanced and Fastest">
 
-This matters less than it seems. Buttons with a name are found from their names, at any setting, and most requests need no look at all. If Apollo is slow in one program, try *Balanced* first.
+If Apollo is slow in one program, try *Balanced* first.
 
 ## Online models
 

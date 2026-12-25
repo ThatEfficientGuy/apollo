@@ -112,7 +112,7 @@ where = ["src"]
 # sign the update manifest (design: src/freefall/update.py).
 # audio/silero_vad.onnx: finds speech for continuous listening on Windows.
 # server/host.ps1: asks Explorer, Word and Excel (server/host.py).
-freefall = ["knowhow/*.md", "tested_models.json", "update_keys.json", "model_picks.json", "audio/silero_vad.onnx", "audio/SILERO-LICENSE.txt", "server/host.ps1", "server/shapes.md", "server/drawings.md", "server/french.md", "server/parts.md", "server/freecad_help.md", "server/in_godot/*", "server/in_godot/parts/*"]
+freefall = ["knowhow/*.md", "tested_models.json", "update_keys.json", "model_picks.json", "audio/silero_vad.onnx", "audio/SILERO-LICENSE.txt", "server/host.ps1", "server/*.md", "server/freecad_menus.txt", "server/in_godot/*", "server/in_godot/parts/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

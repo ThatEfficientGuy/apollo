@@ -23,7 +23,7 @@ import uuid
 from pathlib import Path
 
 from ..instant import InstantError, Intent
-from . import pc
+from . import pc, uimap
 from .blender import _COLOUR, _COLOURS, _END, _LEAD, _NUMBER
 from .questions import Question
 
@@ -660,6 +660,11 @@ def tool_named(words: str, rows: list[dict], kind: str = "") -> dict | None:
         return None
     wanted = [w for w in ((f"{said} {kind}" if kind in ("constraint", "dimension") else ""), _CALLED.get(said, ""), said) if w]
     plain = lambda t: re.sub(r"^\d ", "", t.casefold())  # noqa: E731
+    french = [r for r in rows if r.get("en") and r["en"] != r["path"][-1]]  # its window is not in English
+    if french and (hit := [r for r in rows if plain(r["path"][-1]) == said]):
+        return max(hit, key=lambda r: (bool(r["on"]), len(r["path"])))
+    if french and (own := tool_named(words, [{"path": [r["en"]], "on": r["on"], "row": r} for r in rows if r.get("en")], kind)) is not None:
+        return own["row"]
     for w in wanted:
         if hit := [r for r in rows if plain(r["path"][-1]) in (w, w.removesuffix("s")) or r["path"][-1].casefold() == w]:
             return max(hit, key=lambda r: (bool(r["on"]), len(r["path"])))
@@ -683,7 +688,7 @@ def _in_menu(row: dict) -> str:
 
 def _tip(row: dict) -> str:
     name = row["path"][-1]
-    tip = re.sub(r"\s*\b(?:Sketcher|PartDesign|Part|Std|Mesh|Draft)_\w+$", "", row["tip"].removeprefix(name).strip())
+    tip = re.sub(r"\s*\b(?:Sketcher|PartDesign|Part|Std|Mesh|Draft)_\w+$", "", re.sub(rf"^{re.escape(name)}(?![a-z])", "", row["tip"]).strip())
     tip = re.sub(r"^\((?:[^()]{1,16})\)\s*", "", tip).strip(" :.-")
     tip = re.split(r"(?<=[.!])\s", tip)[0].strip(" .")
     return tip if len(tip) > 8 and tip.casefold() != name.casefold() else ""
@@ -767,11 +772,28 @@ def true_names(told: str, rows: list[dict]) -> str:
     return " ".join(s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9“\"])", told) if all(known(p) for p in re.findall(r"[A-Z][\w ]*? workbench > [A-Z][\w -]*\w|" + _PATH.pattern, s)))
 
 
+_VERB = re.compile(r"^(?:Choose|Open|Press|Take|Click|Use|Pick|Turn on|Then) (?=[A-Z])")
+
+
+def _here_called(told: str, rows: list[dict]) -> str:
+    """The menus of a written way as they stand on a screen in French."""
+    if not any(r.get("en") and r["en"] != r["path"][-1] for r in rows):
+        return told
+
+    def there(m: re.Match) -> str:
+        verb = _VERB.match(m[0])
+        said = m[0][verb.end() :].split(" > ") if verb else m[0].split(" > ")
+        row = next((r for r in rows if len(r["path"]) == len(said) and r.get("en") == said[-1]), None)
+        return (verb[0] if verb else "") + " > ".join(row["path"]) if row is not None else m[0]
+
+    return _PATH.sub(there, told)
+
+
 async def helped(session, text: str, look: dict, rows: list[dict]) -> str:
     from . import lesson
 
     if (known := way(text)) is not None:
-        told, say = known
+        told, say = _here_called(known[0], rows), known[1]
         if _FRENCH.match(text.strip()):
             return await _in_french(session, told) + (f" Ou dites “{say}”, et je le fais." if say else "")
         return told + (f" Or say “{say}” and I do it." if say else "")
@@ -797,6 +819,8 @@ async def tools(session, pid: int, how: str, text: str, look: dict) -> str:
     g = m.groupdict()
     words = next(g[k] for k in ("x", "a", "b", "t", "c", "d") if g.get(k))
     row = tool_named(words.removeprefix("toggle the ").strip(), rows, "constraint" if re.match(r"constraint|contrainte", g.get("k") or g.get("c") or "", _I) else "dimension" if g.get("c") == "dimension" else "")
+    if row is None and (about := uimap.asks(text)) is not None and (told := await uimap.answer(uimap.FreeCAD(pid), session, about, text)) is not None:
+        return told  # in another workbench, or a word and no command
     if row is None:
         if how in ("where", "does"):
             return await helped(session, text, look, rows)
@@ -1660,15 +1684,23 @@ def understood(text: str) -> tuple[str, ...] | None:
     return None
 
 
-def read(session, text: str) -> Intent | None:
-    """FreeCAD is in front, or named in the request, and this is for it."""
+def read(session, text: str, window: bool = True) -> Intent | None:
+    """FreeCAD is in front, or named in the request, and this is for it.
+    `window`: also what is asked about FreeCAD's own window (uimap.py)."""
     if getattr(session, "platform", None) != "windows" or not getattr(session, "owner", False) or len(text) > 400:
         return None
     here = re.sub(r"\W", "", str(session.front_app() or "")).casefold().startswith("freecad")
     if not here and not _IN.search(" ".join(text.split()).strip(" .!?,")):
         return None
     how = understood(text)
-    if how is None and time.monotonic() - _hole_at < 90 and (m := _SIZE_ALONE.match(_plain(text))) and (m["nu"] or re.search(r"diam|wide|width|large", text, _I)):
+    if here and how is None and (about := uimap.asks(text)) is not None and about[0] == "how" and way(about[1]) is not None:
+        how = ("how",)  # "where do I record a macro"
+    size = _SIZE_ALONE.match(_plain(text))  # "a 5mm diameter": a size, never the name of a menu
+    if window and here and not size and not _IN.search(text) and (about := uimap.asks(text)) is not None and about[0] != "how" and (how is None or about[0] != "name") and (linked() is not None or not _declined):
+        # Only what the window really has: else as before (run, below).
+        if how is None or about[0] == "menu" or about[0] not in ("press", "where", "does", "keys") or uimap.word("freecad", about[1], "panel", "workbench", "word") and how[0] in ("do", "where", "does", "how"):
+            return Intent("freecad", text=text, keys=("window", json.dumps(about), json.dumps(how)))
+    if how is None and time.monotonic() - _hole_at < 90 and (m := size) and (m["nu"] or re.search(r"diam|wide|width|large", text, _I)):
         how = ("do", json.dumps([{"do": "drill", "wide": value(m["n"], m["nu"])}]))  # "put a hole" ... "a 5mm diameter"
     if how is None:
         return None
@@ -1805,6 +1837,11 @@ async def run(session, b, intent: Intent) -> str | None:
             await ask(pid, "undo", redo=how == "redo")
         return "Taken back." if how == "undo" else "Done again."
     look = await renew(pid, await ask(pid, "look"))
+    if how == "window":
+        about, other = json.loads(more[0]), json.loads(more[1])
+        if (known := await uimap.answer(uimap.FreeCAD(pid), session, tuple(about), intent.text)) is not None or other is None:
+            return known
+        how, *more = other
     if how in ("where", "keys", "does", "use", "how"):
         return await tools(session, pid, how, intent.text, look)
     if how in ("ask", "wrong", "chosen"):

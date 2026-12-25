@@ -54,9 +54,11 @@ def _plain(words: str) -> str:
     return " ".join(re.sub(r"[^\w&+#]+", " ", words.replace("’", "'").casefold()).split())
 
 
-async def _entries() -> dict | None:
-    from . import everyday
+async def _entries(session=None) -> dict | None:
+    from . import everyday, uimap
 
+    if session is not None and (own := await uimap.entries(session)) is not None:
+        return own  # Godot and FreeCAD tell theirs from inside
     told = await everyday.control("menu", "list")
     return told if told.get("ok") and told.get("entries") else None
 
@@ -79,8 +81,9 @@ def named(said: str, entries: list[dict]) -> tuple[dict, bool | None] | None:
         if menu and not any(difflib.SequenceMatcher(a=menu, b=_plain(a)).ratio() > 0.8 for a in above):
             continue
         # "Show Symbol > Show All Characters": the verb may be part of its name.
+        leaves = (leaf, _plain(e["shown"].rsplit(" > ", 1)[-1])) if e.get("shown") else (leaf,)
         for spoken in (whole, words):
-            if spoken and (spoken == leaf or len(leaf) > 5 and difflib.SequenceMatcher(a=spoken, b=leaf).ratio() >= 0.9):
+            if spoken and any(spoken == n or len(n) > 5 and difflib.SequenceMatcher(a=spoken, b=n).ratio() >= 0.9 for n in leaves):
                 found.append((spoken != leaf, len(above), e, None if spoken == whole and whole != words else want))
                 break
     found.sort(key=lambda f: f[:2])
@@ -196,26 +199,30 @@ def _shown(path: str) -> str:
 
 async def choose(session, brain, entry: dict, want: bool | None = None, sure: bool = False) -> str:
     """The entry, chosen; what is said is what is seen afterwards."""
-    from . import everyday, texts
+    from . import everyday, texts, uimap
     from . import windows_tasks as tasks
 
-    path, leaf = entry["path"], entry["path"].rsplit(" > ", 1)[-1]
+    path = entry["path"]
+    shown = entry.get("shown") or path
+    leaf = shown.rsplit(" > ", 1)[-1]
     if entry["off"]:
-        raise InstantError(f"{_shown(path)} is grey right now: it does not work here at the moment.")
+        raise InstantError(f"{_shown(shown)} is grey right now: it does not work here at the moment.")
     if want is not None and entry["on"] is want and entry["on"]:
         return f"“{leaf}” is on already."
-    if not sure and _ASKS.search(leaf) and not _NO_EDIT.search(leaf):
+    if not sure and (_ASKS.search(leaf) or _ASKS.search(path.rsplit(" > ", 1)[-1])) and not _NO_EDIT.search(leaf):
 
         async def yes(asked_of):
             tasks.check(asked_of)
-            now = await _entries()
+            now = await _entries(asked_of)
             again = next((e for e in (now or {}).get("entries", []) if e["path"] == path), None)
             if again is None:
                 raise InstantError("That program is not in front any more. Nothing was done.")
             return await choose(asked_of, None, again, want, sure=True)
 
-        raise Question(f"{_shown(path)}: shall I do that? Say yes or no.", [("", yes)])
+        raise Question(f"{_shown(shown)}: shall I do that? Say yes or no.", [("", yes)])
     tasks.check(session)
+    if "thing" in entry:
+        return await uimap.pick(session, entry["thing"], want)
     window = (await _entries() or {}).get("window")
     before = await texts._state()
     told = await everyday.control("menu", "pick", str(entry["id"]), path)
@@ -258,7 +265,7 @@ async def run(session, brain, said: str) -> str | None:
     listed = _LIST.match(said)
     if not listed and len(said.split()) > 16 or time.monotonic() - _without.get(app, -1e9) < 600:
         return None
-    if (there := await _entries()) is None:
+    if (there := await _entries(session)) is None:
         _without[app] = time.monotonic()
         return None
     entries = there["entries"]

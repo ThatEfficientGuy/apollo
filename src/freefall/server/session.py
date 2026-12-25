@@ -20,7 +20,7 @@ from urllib.parse import unquote_plus
 from PIL import Image
 
 from .. import draw, instant
-from . import answers, arrived, asked, blender, blender_cube, boxes, browser, chain, closing, company, converse, corrections, cues, dialogs, dictation, discord, drafts, everyday, explain, extras, freecad, french, gamebook, godot, harm, here, hints, honest, lost, marks, menus, misheard, noting, office, onscreen, ordinary, painting, pc, pilot, places, player, pointing, popup, printing, quick, reading, research, review, rewrite, shops, sight, sites, smalltalk, spaces, spotify, texts, tuning, video, windows_tasks
+from . import answers, arrived, asked, blender, blender_cube, boxes, browser, chain, closing, company, converse, corrections, cues, dialogs, dictation, discord, drafts, everyday, explain, extras, freecad, french, gamebook, godot, harm, here, hints, honest, lost, marks, menus, misheard, noting, office, onscreen, ordinary, painting, pc, pilot, places, player, pointing, popup, printing, quick, reading, research, review, rewrite, shops, sight, sites, smalltalk, spaces, spotify, texts, tuning, uimap, video, windows_tasks
 from .questions import About, Half
 from .questions import Question as SpokenQuestion
 from .. import learning
@@ -1492,7 +1492,13 @@ class Session:
                 return self.start_instant(text, window, mode, decider, user=True)
             if (sheet := office.read(self, text)) is not None:
                 return self.start_instant(text, sheet, mode, decider, user=True)
-            if (scene := printing.read(self, text) or blender.read(self, text) or godot.read(self, text) or freecad.read(self, text) or painting.read(self, text)) is not None:
+            # What the user taught him, or is teaching him now, comes before what
+            # he can do in these programs himself.
+            theirs = self.lesson is not None or taught.find(self.cfg, text) is not None
+            scene = None if theirs else printing.read(self, text) or blender.read(self, text) or godot.read(self, text) or freecad.read(self, text) or painting.read(self, text)
+            if scene is not None and scene.keys[:1] == ("window",):  # only what that window really has
+                scene = await uimap.settled(self, scene) or painting.read(self, text)
+            if scene is not None:
                 return self.start_instant(text, scene, mode, decider, user=True)
             if self.front_elements() and (song := spotify.read(self, text)) is not None:
                 return self.start_instant(text, song, mode, decider, user=True)

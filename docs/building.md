@@ -6,7 +6,7 @@ You need Windows 10 or 11, [Rust](https://rustup.rs) (with the Visual Studio bui
 .\dev.cmd setup      # .venv with the brain and the test tools
 .\dev.cmd run        # build the app and start it with the brain of this folder
 .\dev.cmd test       # all tests
-.\dev.cmd installer -Version 0.5.0
+.\dev.cmd installer -Version 0.5.1
 ```
 
 ## A map

@@ -5,6 +5,7 @@ extends EditorPlugin
 ## All that one request changes in a scene is one step for Ctrl+Z.
 
 const HOME := "res://.godot/apollo/"
+const Screen := preload("screen.gd")
 var _stops := false
 var _page := ""  # the last one Godot went to: 2D, 3D, Script, Game
 var _busy := false
@@ -51,6 +52,23 @@ func _answer(asked: Dictionary) -> Variant:
 	match asked.get("what"):
 		"look":
 			return look()
+		"screen":
+			return Screen.read()
+		"press":
+			return await Screen.press(asked)
+		"setting":
+			return await Screen.setting(asked)
+		"under":
+			return Screen.under(asked.get("at", []))
+		"hide":
+			hide_bottom_panel()
+			return {}
+		"close":
+			return Screen.close(str(asked.get("name", "")))
+		"doc":
+			return Screen.doc(str(asked.get("words", "")))
+		"classes":
+			return Screen.names()
 		"do":
 			return await do(asked.get("ops", []), str(asked.get("title", "")))
 		"undo":
@@ -273,7 +291,12 @@ func _one(op: Dictionary, title: String, made: Array) -> Variant:
 					EditorInterface.edit_node(_find(who))
 			return {}
 		"screen":
-			EditorInterface.set_main_screen_editor(op["to"])
+			var page: String = op["to"]
+			if page == "AssetLib":  # its older name
+				for tab in Screen.read()["tabs"]:
+					if tab["name"] == "Asset Store":
+						page = tab["name"]
+			EditorInterface.set_main_screen_editor(page)
 			return {}
 		"edit":
 			var code := load(op["path"]) as Script
