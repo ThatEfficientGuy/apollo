@@ -68,7 +68,7 @@ if ($Entry.Publisher -ne "Apollo") { throw "Apps and features: publisher '$($Ent
 if (-not ($Entry.UninstallString -match "MsiExec\.exe")) { throw "Apps and features: no uninstall command ($($Entry.UninstallString))" }
 Write-Host "Apps and features: $($Entry.DisplayName) $($Entry.DisplayVersion)"
 
-foreach ($f in @("apollo.cmd", "apollo-brain.cmd", "bin\apollo-brain.cmd", "bin\apollo-windows.exe", "bin\Apollo.exe", "brain\python\python.exe", "scripts\paired_brave.py", "clients\brave\manifest.json", "clients\brave\worker.js", "clients\brave\host.py", "LICENSE.txt")) {
+foreach ($f in @("apollo.cmd", "apollo-brain.cmd", "bin\apollo-brain.cmd", "bin\apollo-windows.exe", "bin\Apollo.exe", "brain\python\python.exe", "scripts\paired_brave.py", "clients\brave\manifest.json", "clients\brave\worker.js", "clients\brave\host.py", "LICENSE.txt", "THIRD-PARTY-NOTICES.txt")) {
   if (-not (Test-Path -LiteralPath (Join-Path $InstallDir $f))) { throw "missing after install: $f" }
 }
 

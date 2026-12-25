@@ -30,6 +30,8 @@ Apollo is a voice assistant that **uses your computer the way you do**. It liste
 > [!NOTE]
 > This is the first public version, made by one person, and it is still in development. It makes mistakes. [What it can't do yet](#not-there-yet) is written down just as plainly as what it can.
 
+Apollo relies heavily on the work of **[Freefall](https://github.com/walidboulanouar/freefall)**, an open source voice and screen agent. [More about that](#built-on-freefall).
+
 ## Install
 
 1. **[Download the latest version](https://github.com/ThatEfficientGuy/apollo/releases/latest)** (`Apollo-…-x64.msi`, about 80 MB) and open it.
@@ -177,10 +179,14 @@ cd apollo
 
 The window, the pointer and everything that touches Windows are **Rust** (`clients/`). Understanding, skills, learning and safety are **Python** (`src/`). They talk over a local connection that only they can use. [A map of the code →](docs/building.md)
 
+## Built on Freefall
+
+**I relied heavily on [Freefall](https://github.com/walidboulanouar/freefall)**, the open source voice and screen agent by Walid Boulanouar and its contributors. Apollo started from their code. The connection between app and brain, the safety gate and the model adapters began there, and many things inside the code still carry its name. Without their work there would be no Apollo. Thank you!
+
+I'm not part of the Freefall project. I'm just someone who wanted to make something similar on Windows. So if something in Apollo is broken, [tell me here](https://github.com/ThatEfficientGuy/apollo/issues), not them.
+
 ## Thanks
 
-Apollo grew out of **[Freefall](https://github.com/walidboulanouar/freefall)** by Walid Boulanouar and its contributors, an open source voice and screen agent (MIT). The connection between app and brain, the safety gate and the model adapters began there; inside the code, many things still carry its name.
+Apollo also runs on [Qwen](https://github.com/QwenLM), [Ollama](https://ollama.com), [Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3), [Whisper](https://github.com/openai/whisper), [onnx-asr](https://github.com/istupakov/onnx-asr), [Silero VAD](https://github.com/snakers4/silero-vad) and [egui](https://github.com/emilk/egui).
 
-It runs on [Qwen](https://github.com/QwenLM), [Ollama](https://ollama.com), [Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3), [Whisper](https://github.com/openai/whisper), [onnx-asr](https://github.com/istupakov/onnx-asr), [Silero VAD](https://github.com/snakers4/silero-vad) and [egui](https://github.com/emilk/egui).
-
-[MIT license](LICENSE). Use it, change it, share it.
+[MIT license](LICENSE). Use it, change it, share it. Freefall's code is under the MIT license too; [its notice is here](THIRD-PARTY-NOTICES.txt).

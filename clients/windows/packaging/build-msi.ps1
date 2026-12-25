@@ -268,6 +268,8 @@ foreach ($Launcher in @("apollo.cmd", "apollo-brain.cmd", "bin\apollo-brain.cmd"
   [IO.File]::WriteAllText((Join-Path $Stage $Launcher), ($Text -replace "`r?`n", "`r`n"), [Text.Encoding]::ASCII)
 }
 Copy-Item -LiteralPath (Join-Path $Root "LICENSE") -Destination (Join-Path $Stage "LICENSE.txt")
+# Freefall's own notice: its license asks that every copy carries it.
+Copy-Item -LiteralPath (Join-Path $Root "THIRD-PARTY-NOTICES.txt") -Destination (Join-Path $Stage "THIRD-PARTY-NOTICES.txt")
 # The installer's license page needs RTF: the LICENSE text, escaped, one
 # paragraph per line.
 $LicenseText = [IO.File]::ReadAllText((Join-Path $Root "LICENSE"))

@@ -69,6 +69,7 @@ def good() -> dict:
             f("fExtension", "cBrave", "manifest.json"),
             f("fWorker", "cBrave", "worker.js"),
             f("fHost", "cBrave", "host.py"),
+            f("fNotices", "cLic", "THIRD-PARTY-NOTICES.txt"),
         ],
         "Shortcut": [
             {
@@ -119,6 +120,12 @@ def test_missing_worker_is_reported():
     tables = good()
     tables["File"] = [f for f in tables["File"] if f["File"] != "fWorker"]
     assert any("worker.js" in issue for issue in check_msi.problems(tables))
+
+
+def test_a_package_without_freefalls_notice_fails():
+    tables = good()
+    tables["File"] = [f for f in tables["File"] if f["File"] != "fNotices"]
+    assert any("THIRD-PARTY-NOTICES.txt" in issue for issue in check_msi.problems(tables))
 
 
 def test_the_v020_package_fails_on_every_missing_piece():

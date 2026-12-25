@@ -49,6 +49,7 @@ REQUIRED_FILES = (
     "clients\\brave\\worker.js",
     "clients\\brave\\host.py",
     "LICENSE.txt",
+    "THIRD-PARTY-NOTICES.txt",
 )
 # The Start menu entries: (name, path under the install folder).
 START_ENTRIES = (
