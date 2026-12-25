@@ -20,6 +20,10 @@
   <b><a href="docs">Guides</a></b>
 </p>
 
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=UpMKj-Shpe4"><img src="docs/images/video.png" width="640" alt="Watch the video about Apollo on YouTube, 2 minutes 29"></a>
+</p>
+
 Apollo is a voice assistant that **uses your computer the way you do**. It listens, looks at the screen, moves the mouse and types. Say *“put the subtitles in English”*, *“make a gear with 30 teeth”* or *“summarize this page”*, and watch it happen.
 
 - **It is built for Windows.** Many assistants that use your computer for you started on the Mac. Apollo is made for Windows, and only for Windows.
